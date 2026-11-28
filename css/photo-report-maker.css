@@ -53,7 +53,7 @@ button {
 .app-header {
     background: #0f172a;
     color: #fff;
-    padding: 10px 24px;
+    padding: 0px 24px;
 }
 
 .header-inner {
@@ -93,14 +93,14 @@ button {
 
 .container {
     max-width: 1440px;
-    margin: 24px auto;
+    margin: 10px auto;
     padding: 0 18px;
 }
 
 .top-grid {
     display: grid;
     grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
-    gap: 20px;
+    gap: 15px;
     align-items: start;
 }
 
@@ -118,7 +118,7 @@ button {
 }
 
 .panel-header {
-    padding: 18px 20px;
+    padding: 10px 20px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -134,7 +134,7 @@ button {
 }
 
 .panel-body {
-    padding: 20px;
+    padding: 10px;
 }
 
 
@@ -420,7 +420,7 @@ button {
     object-fit: cover;
     border-radius: 7px;
     background: #f1f5f9;
-    margin-left: -40px;
+
 }
 
 .entry-actions {
@@ -465,7 +465,7 @@ button {
 ========================================= */
 
 .preview-panel {
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 .preview-toolbar {
@@ -927,7 +927,7 @@ button {
 .app-footer {
   background: #0f172a;
   color: #cbd5e1;
-  margin-top: 45px;
+  margin-top: 10px;
   padding: 0;
 }
 
@@ -935,7 +935,7 @@ button {
   max-width: 1400px;
   width: calc(100% - 40px);
   margin: 0 auto;
-  padding: 28px 0 16px;
+  padding: 10px 0 16px;
 }
 
 .footer-brand {
@@ -970,7 +970,7 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 22px;
-  margin: 24px 0;
+  margin: 10px 0;
 }
 
 .footer-links a {
@@ -1248,7 +1248,7 @@ button {
     align-items: center;
     gap: 7px;
     background: #f8fafc;
-    color: #334155;
+    color: #1d4ed8;
 }
 
 .stats-setting label {
@@ -1355,7 +1355,7 @@ textarea {
 
 @media (max-width: 768px) {
     .app-header {
-        padding: 10px 12px;
+        padding: 5px 12px;
     }
 
     .header-inner {
