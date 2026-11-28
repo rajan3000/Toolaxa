@@ -9,7 +9,7 @@
 
 <title>Toolaxa - Free Online Tools in One Place</title>
 
-<meta name="description" content="Explore free online tools at Toolaxa. Use calculators, PDF tools, image tools, education tools and business utilities. Fast, simple and free.">
+<meta name="description" content="Toolaxa provides free online calculators, PDF utilities, image editing tools, education converters and business tools for everyday tasks. Explore tools for work, study and personal use.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1764df">
 <meta name="google-site-verification" content="oLRbp0exIiNsVlyNDaDzxBgcRH5KpdTVX0psPuLf41I">
@@ -24,7 +24,33 @@
 <meta property="og:site_name" content="Toolaxa">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Toolaxa - Free Online Tools">
-<meta name="twitter:description" content="Explore free online tools for everyday tasks.">
+<meta name="twitter:description" content="Explore free online calculators, image utilities, PDF tools, education converters and business tools.">
+
+<!-- Structured data for Toolaxa homepage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Toolaxa",
+  "url": "https://toolaxa.com/",
+  "description": "Free online tools for calculations, image editing, PDF tasks, education and business utilities."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is Toolaxa?","acceptedAnswer":{"@type":"Answer","text":"Toolaxa is a website that provides a collection of online utilities for calculations, images, PDF tasks, education and business-related work."}},
+    {"@type":"Question","name":"Are the tools free to use?","acceptedAnswer":{"@type":"Answer","text":"Toolaxa offers free access to its available tools. Any specific limits or requirements are displayed on the individual tool page, where applicable."}},
+    {"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"Most tools can be accessed without signing up. If a particular feature has a requirement, its tool page will explain it."}},
+    {"@type":"Question","name":"Can I use Toolaxa on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"The website is designed to adapt to mobile, tablet and desktop screens. Some tasks, especially file or image handling, may be easier on a larger screen."}},
+    {"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"File handling depends on the individual tool. Some tools process files in your browser, while others may use external services. Review the information on the tool page and the Privacy Policy before using sensitive files."}},
+    {"@type":"Question","name":"How do I find a specific tool?","acceptedAnswer":{"@type":"Answer","text":"Use the search box in the tool collection or browse the category links near the top of the homepage."}}
+  ]
+}
+</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-05KPNRM3X5"></script>
@@ -572,6 +598,22 @@ button,input {font:inherit;}
 .color-purple {background:#f1eaff;}
 .color-orange {background:#fff3e4;}
 
+/* HOMEPAGE GUIDE & FAQ */
+.home-guide {padding:46px 0;background:#fff;}
+.guide-content {max-width:920px;margin:0 auto;color:#475467;}
+.guide-content h2 {font-size:clamp(25px,3vw,34px);line-height:1.25;color:var(--ink);margin-bottom:12px;}
+.guide-content h3 {font-size:19px;color:var(--ink);margin:25px 0 8px;}
+.guide-content p {font-size:15px;margin:0 0 12px;}
+.guide-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0;}
+.guide-item {border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfdff;}
+.guide-item h3 {margin:0 0 6px;font-size:16px;}
+.guide-item p {font-size:14px;margin:0;color:var(--muted);}
+.faq-list {max-width:900px;margin:0 auto;}
+.faq-list details {padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;}
+.faq-list summary {font-weight:800;cursor:pointer;color:var(--ink);}
+.faq-list details p {color:var(--muted);font-size:14px;margin-top:10px;}
+@media(max-width:760px){.home-guide{padding:32px 0}.guide-list{grid-template-columns:1fr;gap:10px}.guide-content p{font-size:14px}}
+
 /* BENEFITS */
 
 .benefit-grid {
@@ -810,8 +852,8 @@ button,input {font:inherit;}
       </h1>
 
       <p class="hero-desc">
-        Explore useful online tools for calculations, development,
-        images, PDFs, education, business and everyday tasks.
+        Find practical online tools for calculations, image editing, PDFs,
+        learning, business tasks and everyday needs—all from one place.
       </p>
 
       <div class="hero-points">
@@ -829,7 +871,7 @@ button,input {font:inherit;}
         </div>
         <div class="hero-point">
           <span class="point-icon">🛡️</span>
-          Simple & Reliable
+          Easy to Use
         </div>
       </div>
 
@@ -871,11 +913,11 @@ button,input {font:inherit;}
             <div class="demo-grid">
               <div class="demo-card">📄<small>PDF Tools</small></div>
               <div class="demo-card">🖼️<small>Image Tools</small></div>
-              <div class="demo-card">〈/〉<small>Developer</small></div>
+              <div class="demo-card">📚<small>Education</small></div>
               <div class="demo-card">🧮<small>Calculators</small></div>
-              <div class="demo-card">🔎<small>SEO Tools</small></div>
+              <div class="demo-card">🏢<small>Business</small></div>
               <div class="demo-card">📝<small>Text Tools</small></div>
-              <div class="demo-card">✨<small>AI Tools</small></div>
+              <div class="demo-card">📝<small>Text Tools</small></div>
               <div class="demo-card">▦<small>All Tools</small></div>
             </div>
 
@@ -905,9 +947,9 @@ button,input {font:inherit;}
     </a>
 
     <a href="#education-science" class="category">
-      <div class="cat-icon cat-purple">〈/〉</div>
-      <strong>Developer</strong>
-      <small>Web Utilities</small>
+      <div class="cat-icon cat-purple">📚</div>
+      <strong>Education & Science</strong>
+      <small>Learning Utilities</small>
     </a>
 
     <a href="#calculators" class="category">
@@ -918,20 +960,20 @@ button,input {font:inherit;}
 
     <a href="#business-tools" class="category">
       <div class="cat-icon cat-blue">🏢</div>
-      <strong>Business Tools</strong>
-      <small>Web Utilities</small>
+      <strong>Business & Work</strong>
+      <small>Documents & Planning</small>
+    </a>
+
+    <a href="#popular" class="category">
+      <div class="cat-icon cat-orange">📷</div>
+      <strong>Photo & Reports</strong>
+      <small>Photo Report Maker</small>
     </a>
 
     <a href="#text-tools" class="category">
       <div class="cat-icon cat-pink">T</div>
       <strong>Text Tools</strong>
-      <small>Text Utilities</small>
-    </a>
-
-    <a href="#popular" class="category">
-      <div class="cat-icon cat-purple">✨</div>
-      <strong>AI Tools</strong>
-      <small>Smart Utilities</small>
+      <small>Text & Voice</small>
     </a>
 
     <a href="#popular" class="category">
@@ -950,7 +992,7 @@ button,input {font:inherit;}
     <div class="section-heading">
       <span class="section-label">EXPLORE TOOLAXA</span>
       <h2>Find the Right Tool for Your Task</h2>
-      <p>Search and access useful free online tools in seconds.</p>
+      <p>Choose a tool by name or task. Search the collection below, or browse the categories to find a utility for your needs.</p>
     </div>
 
     <form class="search-box" id="toolSearch">
@@ -1531,6 +1573,72 @@ button,input {font:inherit;}
         <h3>Always Free</h3>
         <p>Access available tools without sign-up.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOMEPAGE GUIDE -->
+<section class="home-guide" id="how-to-use-toolaxa">
+  <div class="container guide-content">
+    <h2>How to Find and Use Tools on Toolaxa</h2>
+    <p>Toolaxa brings together online utilities for common tasks such as calculations, document handling, image preparation, learning and business paperwork. Start by browsing a category or type a tool name into the search box above.</p>
+    <div class="guide-list">
+      <div class="guide-item">
+        <h3>1. Find a tool</h3>
+        <p>Use the category shortcuts or search by a task—for example, calculate EMI, resize a photo or convert images to PDF.</p>
+      </div>
+      <div class="guide-item">
+        <h3>2. Open the tool</h3>
+        <p>Select a tool card to visit its dedicated page. Check the inputs and options provided on that page before processing.</p>
+      </div>
+      <div class="guide-item">
+        <h3>3. Enter your details</h3>
+        <p>Provide the information required by the tool. For calculators, review the entered figures; for file tools, select the files or images you want to work with.</p>
+      </div>
+      <div class="guide-item">
+        <h3>4. Review and save</h3>
+        <p>Review the result and use the page’s download, copy or export option if available. Options may differ between tools.</p>
+      </div>
+    </div>
+    <h3>Tools for everyday tasks</h3>
+    <p><strong>Calculators:</strong> estimate or calculate figures using the inputs you provide. <strong>PDF tools:</strong> handle supported PDF tasks such as merging, splitting or converting images to PDF. <strong>Image tools:</strong> prepare pictures by resizing, compressing or using available image utilities. <strong>Education & science:</strong> explore common conversions and calculation helpers. <strong>Business tools:</strong> prepare practical documents and manage selected project-related tasks.</p>
+    <p>Toolaxa is a growing collection. The available options, processing methods and file limits are shown on each tool’s own page. Always verify important financial, academic or business calculations before using them in decisions.</p>
+  </div>
+</section>
+
+<!-- HOMEPAGE FAQ -->
+<section class="section soft" id="homepage-faq">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">HELP & INFORMATION</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers about finding and using tools on Toolaxa.</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>What is Toolaxa?</summary>
+        <p>Toolaxa is a website that provides a collection of online utilities for calculations, images, PDF tasks, education and business-related work.</p>
+      </details>
+      <details>
+        <summary>Are the tools free to use?</summary>
+        <p>Toolaxa offers free access to its available tools. Any specific limits or requirements are displayed on the individual tool page, where applicable.</p>
+      </details>
+      <details>
+        <summary>Do I need to create an account?</summary>
+        <p>Most tools can be accessed without signing up. If a particular feature has a requirement, its tool page will explain it.</p>
+      </details>
+      <details>
+        <summary>Can I use Toolaxa on a mobile phone?</summary>
+        <p>The website is designed to adapt to mobile, tablet and desktop screens. Some tasks, especially file or image handling, may be easier on a larger screen.</p>
+      </details>
+      <details>
+        <summary>Are my files uploaded to a server?</summary>
+        <p>File handling depends on the individual tool. Some tools process files in your browser, while others may use external services. Please review the information on the tool page and the Privacy Policy before using sensitive files.</p>
+      </details>
+      <details>
+        <summary>How do I find a specific tool?</summary>
+        <p>Use the search box in the tool collection or browse the category links near the top of the homepage.</p>
+      </details>
     </div>
   </div>
 </section>

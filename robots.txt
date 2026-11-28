@@ -1,7 +1,4 @@
-
 User-agent: *
 Allow: /
 
 Sitemap: https://toolaxa.com/sitemap.xml
-
-
