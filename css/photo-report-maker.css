@@ -566,11 +566,18 @@ button {
 }
 
 .report-footer {
+    position: relative;
+    z-index: 5;
     flex-shrink: 0;
     text-align: center;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    padding: 4mm 14mm 12mm;
+    padding: 4mm 14mm 14mm;
+    margin: 0;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent;
     font-size: 9pt;
     color: #333;
 }
@@ -662,6 +669,8 @@ button {
 ========================================= */
 
 .page-number {
+    position: relative;
+    z-index: 5;
     font-size: 8pt;
     color: #666;
     text-align: right;
@@ -1120,20 +1129,42 @@ button {
   }
 }
 
-/* A4 Preview Scroll Area */
+/* =====================================================
+   CLEAN RESPONSIVE PREVIEW + SETTINGS STYLES
+   (Consolidated rules; duplicate preview overrides removed)
+===================================================== */
+
 .preview-area {
     width: 100%;
-    height: 650px;
-    overflow-y: auto;
-    overflow-x: auto;
+    height: 1250px;
+    min-width: 0;
+    overflow: auto;
     padding: 15px;
     background: #e9edf3;
     border-radius: 10px;
     box-sizing: border-box;
-    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Scrollbar */
+.preview-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.preview-area .report-page {
+    flex: 0 0 auto;
+    transform-origin: top center;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
 .preview-area::-webkit-scrollbar {
     width: 9px;
     height: 9px;
@@ -1148,152 +1179,22 @@ button {
     background: #f1f3f5;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-    .preview-area {
-        height: 65vh;
-        min-height: 400px;
-        padding: 8px;
-    }
-}
-
-/* =====================================
-   RIGHT PANEL - A4 REPORT PREVIEW
-===================================== */
-
-.top-grid .preview-area {
-    width: 100%;
-    height: 1260px;
-    min-height: 400px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 12px;
-    box-sizing: border-box;
-    background: #e9edf3;
-    border-radius: 10px;
-    scroll-behavior: smooth;
-}
-
-/* A4 page positioning */
-.top-grid .preview-area .report-page {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Preview scrollbar */
-.top-grid .preview-area::-webkit-scrollbar {
-    width: 8px;
-}
-
-.top-grid .preview-area::-webkit-scrollbar-thumb {
-    background: #aab4c2;
-    border-radius: 10px;
-}
-
-.top-grid .preview-area::-webkit-scrollbar-track {
-    background: #f1f3f5;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .top-grid .preview-area {
-        height: 70vh;
-        min-height: 420px;
-        padding: 8px;
-    }
-}
-
-/* ==========================================
-   A4 PREVIEW AREA - RESPONSIVE / MOBILE
-========================================== */
-
-/*.preview-area {
-    width: 100%;
-    height: 650px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 12px;
-    background: #e9edf3;
-    border-radius: 12px;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-}*/
-
-/* Preview pages container */
-.preview-pages {
-    width: 100%;
+.preview-zoom-controls {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 18px;
-    box-sizing: border-box;
+    gap: 8px;
+    max-width: 100%;
 }
 
-/* A4 Page */
-.preview-area .report-page {
-    flex-shrink: 0;
-    margin-left: auto;
-    margin-right: auto;
-    transform-origin: top center;
-    box-sizing: border-box;
-}
-
-/* Scrollbar */
-.preview-area::-webkit-scrollbar {
-    width: 7px;
-}
-
-.preview-area::-webkit-scrollbar-thumb {
-    background: #aab4c2;
-    border-radius: 20px;
-}
-
-.preview-area::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-/* Tablet */
+/* Keep the landscape sheet fully accessible with horizontal scrolling. */
 @media (max-width: 1024px) {
     .preview-area {
-        height: 600px;
+        height: 70vh;
+        min-height: 400px;
         padding: 10px;
     }
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-    .preview-area {
-        height: 70vh;
-        min-height: 320px;
-        max-height: 550px;
-        padding: 6px;
-        border-radius: 8px;
-        overflow-y: auto;
-        overflow-x: hidden;
-    }
-
-    .preview-pages {
-        width: 100%;
-        gap: 12px;
-        padding: 0;
-    }
-
-    .preview-area .report-page {
-        max-width: 100%;
-    }
-}
-
-/* Small mobile */
-@media (max-width: 480px) {
-    .preview-area {
-        height: 65vh;
-        min-height: 380px;
-        padding: 4px;
-    }
-}
-
-/* Prevent horizontal overflow on mobile */
 @media (max-width: 768px) {
     .top-grid,
     .panel,
@@ -1303,135 +1204,37 @@ button {
         box-sizing: border-box;
     }
 
+    .preview-area {
+        width: 100%;
+        height: 70vh;
+        min-height: 360px;
+        max-height: 750px;
+        padding: 8px;
+        overflow-x: auto;
+        overflow-y: auto;
+    }
+
+    .preview-pages {
+        width: max-content;
+        min-width: 100%;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .preview-area .report-page {
+        max-width: none;
+    }
+
     .preview-area img {
         max-width: 100%;
     }
 }
 
-/* ==========================
-   MOBILE PREVIEW - 100% ZOOM
-========================== */
-
-.preview-area {
-    width: 100%;
-    overflow-y: auto;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    box-sizing: border-box;
-}
-
-.preview-pages {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    width: 100%;
-}
-
-/* A4 page - keep its original size */
-.preview-area .report-page {
-    flex-shrink: 0;
-    transform-origin: top center;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    .preview-area {
-        height: 70vh;
-        min-height: 400px;
-        max-height: 750px;
-        padding: 8px;
-        overflow-y: auto;
-        overflow-x: auto;
-    }
-
-    .preview-pages {
-        align-items: center;
-        width: 100%;
-    }
-
-    .preview-area .report-page {
-        /* 100% zoom - no automatic shrinking */
-        transform: scale(1) !important;
-        transform-origin: top center;
-        margin-bottom: 0 !important;
-    }
-}
-
-/* Small mobile */
 @media (max-width: 480px) {
     .preview-area {
         height: 65vh;
-        min-height: 360px;
+        min-height: 340px;
         padding: 5px;
-    }
-}
-
-/* ========================================
-   PROFESSIONAL RESPONSIVE A4 PREVIEW
-======================================== */
-
-.preview-pages {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    box-sizing: border-box;
-}
-
-.preview-area .report-page {
-    flex-shrink: 0;
-    transform-origin: top center;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-    .preview-area {
-        height: 600px;
-        padding: 10px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    .preview-area {
-        width: 100%;
-        height: 80vh;
-        min-height: 500px;
-        max-height: 900px;
-        padding: 6px;
-        overflow-y: auto;
-        overflow-x: hidden;
-        box-sizing: border-box;
-    }
-
-    .preview-pages {
-        width: 100%;
-        align-items: center;
-        gap: 16px;
-        padding: 0;
-    }
-
-    .preview-area .report-page {
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
-/* Small phones */
-@media (max-width: 480px) {
-    .preview-area {
-        height: 65vh;
-        min-height: 350px;
-        padding: 4px;
-        border-radius: 8px;
     }
 
     .preview-pages {
@@ -1439,14 +1242,401 @@ button {
     }
 }
 
-/* Prevent surrounding panels from breaking */
+/* Layout and paper-size controls inside the stats bar */
+.stats-setting {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #f8fafc;
+    color: #334155;
+}
+
+.stats-setting label {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.stats-setting select {
+    min-width: 90px;
+    max-width: 135px;
+    padding: 4px 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #172033;
+    font-size: 12px;
+}
+
+@media (max-width: 560px) {
+    .stats-setting {
+        flex: 1 1 100%;
+        justify-content: space-between;
+    }
+
+    .stats-setting select {
+        flex: 1;
+        max-width: 180px;
+    }
+}
+
+/* =====================================================
+   MOBILE & TABLET USABILITY PATCH
+   Keeps the document at its real paper dimensions while
+   allowing touch scrolling, zooming and toolbar wrapping.
+===================================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body,
+.container,
 .top-grid,
 .panel,
 .panel-body {
     min-width: 0;
-    box-sizing: border-box;
+    max-width: 100%;
 }
 
-.preview-area img {
+.stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.preview-panel,
+.preview-toolbar,
+.preview-zoom-controls,
+.preview-download-controls {
+    min-width: 0;
     max-width: 100%;
+}
+
+.preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.preview-zoom-controls,
+.preview-download-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.preview-area {
+    touch-action: pan-x pan-y pinch-zoom;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.preview-pages {
+    width: max-content;
+    min-width: 100%;
+}
+
+.preview-area .report-page {
+    flex-shrink: 0;
+}
+
+button,
+.btn,
+select,
+input,
+textarea {
+    max-width: 100%;
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 10px 12px;
+    }
+
+    .header-inner {
+        width: 100%;
+        min-height: 60px;
+        gap: 9px;
+    }
+
+    .brand-text h1 {
+        font-size: 18px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+    }
+
+    .back-home-btn {
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+
+    .container {
+        width: 100%;
+        margin: 12px auto;
+        padding: 0 9px;
+    }
+
+    .top-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .panel-header,
+    .panel-body {
+        padding: 13px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stats .stat {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .stats-setting {
+        flex: 1 1 210px;
+        justify-content: space-between;
+        min-width: 0;
+        padding: 7px 9px;
+    }
+
+    .stats-setting select {
+        min-width: 0;
+        width: min(58%, 180px);
+        max-width: 180px;
+        min-height: 36px;
+        font-size: 14px;
+    }
+
+    .preview-area {
+        height: 62vh;
+        min-height: 330px;
+        max-height: 650px;
+        padding: 8px;
+    }
+
+    .preview-toolbar {
+        align-items: stretch;
+    }
+
+    .toolbar-left,
+    .preview-zoom-controls,
+    .preview-download-controls {
+        width: 100%;
+    }
+
+    .preview-zoom-controls > *,
+    .preview-download-controls > * {
+        flex: 1 1 auto;
+    }
+
+    .preview-zoom-controls .btn,
+    .preview-download-controls .btn {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .preview-download-controls .btn {
+        flex: 1 1 145px;
+    }
+
+    .entry-row {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) 58px;
+    }
+
+    .entry-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .entry-actions .btn {
+        flex: 1 1 75px;
+        min-height: 36px;
+        font-size: 11px;
+        padding: 7px 6px;
+    }
+
+    .photo-action-buttons {
+        width: min(150px, 90%);
+        gap: 6px;
+    }
+
+    .photo-action-btn {
+        min-height: 38px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .brand-text h1 {
+        font-size: 16px;
+    }
+
+    .brand-text p {
+        display: none;
+    }
+
+    .back-home-btn {
+        font-size: 11px;
+        padding: 7px 8px;
+    }
+
+    .container {
+        padding: 0 7px;
+    }
+
+    .panel-header,
+    .panel-body {
+        padding: 11px;
+    }
+
+    .stats-setting {
+        flex-basis: 100%;
+    }
+
+    .preview-area {
+        height: 58vh;
+        min-height: 300px;
+        padding: 5px;
+    }
+
+    .preview-zoom-controls {
+        gap: 5px;
+    }
+
+    .preview-zoom-controls .btn {
+        min-width: 42px;
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .preview-download-controls {
+        flex-direction: column;
+    }
+
+    .preview-download-controls .btn {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        font-size: 16px;
+    }
+
+    .footer-inner {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 360px) {
+    .preview-zoom-controls .btn {
+        flex: 1 1 27%;
+    }
+
+    .stats-setting label {
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================================
+   CENTERED PAGE PREVIEW (DESKTOP + MOBILE)
+   Fit the selected paper layout inside the preview area.
+===================================================== */
+.preview-area.preview-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.preview-area.preview-pages > .report-page {
+    flex: 0 0 auto;
+    margin-left: auto;
+    margin-right: auto;
+    transform-origin: top center;
+}
+
+@media (max-width: 768px) {
+    .preview-area.preview-pages {
+        width: 100%;
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+        align-items: center;
+    }
+}
+
+/* =====================================================
+   COMPACT PROFESSIONAL MOBILE DOWNLOAD BUTTONS
+   ===================================================== */
+@media (max-width: 600px) {
+    .preview-download-controls {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .preview-download-controls .btn {
+        flex: 1 1 135px;
+        width: auto;
+        min-width: 0;
+        min-height: 36px;
+        height: 36px;
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 360px) {
+    .preview-download-controls {
+        gap: 6px;
+    }
+
+    .preview-download-controls .btn {
+        flex-basis: 125px;
+        min-height: 35px;
+        height: 35px;
+        padding: 6px 7px;
+        font-size: 10px;
+    }
 }

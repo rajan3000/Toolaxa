@@ -1,10 +1,9 @@
-
 (() => {
 "use strict";
 
-/* =========================
+/* =================
    GLOBAL VARIABLES
-========================= */
+================= */
 
 let reportItems = [];
 let selectedFiles = [];
@@ -70,6 +69,7 @@ addEntriesBtn.addEventListener("click", async () => {
         title,
         remark,
         image: dataUrl,
+        rotation: 0,
         filename: file.name
       });
     }
@@ -95,8 +95,27 @@ addEntriesBtn.addEventListener("click", async () => {
    REPORT SETTINGS
 ========================= */
 
+const PAPER_SIZES_MM = {
+  a4: [210, 297],
+  a3: [297, 420],
+  letter: [215.9, 279.4],
+  legal: [215.9, 355.6],
+  tabloid: [279.4, 431.8]
+};
+
+function getPageDimensions(settings) {
+  const base = PAPER_SIZES_MM[settings.paperSize] || PAPER_SIZES_MM.a4;
+  const isLandscape = settings.orientation === "landscape";
+  return {
+    width: isLandscape ? base[1] : base[0],
+    height: isLandscape ? base[0] : base[1]
+  };
+}
+
 function getSettings() {
   return {
+    orientation: $("pageOrientation").value,
+    paperSize: $("paperSize").value,
     rows: Math.max(1, Math.min(10, parseInt($("rowsPerPage").value) || 1)),
     cols: Math.max(1, Math.min(5, parseInt($("colsPerPage").value) || 1)),
     border: $("pageBorder").value,
@@ -110,6 +129,8 @@ function getSettings() {
 }
 
 [
+  "pageOrientation",
+  "paperSize",
   "rowsPerPage",
   "colsPerPage",
   "pageBorder",
@@ -186,6 +207,15 @@ $("zoomResetBtn").addEventListener("click", () => {
   setPreviewZoom(1);
 });
 
+// Move the preview viewport horizontally when a page is wider than the screen.
+const previewViewport = document.querySelector(".preview-area");
+$("panLeftBtn").addEventListener("click", () => {
+  if (previewViewport) previewViewport.scrollBy({ left: -320, behavior: "smooth" });
+});
+$("panRightBtn").addEventListener("click", () => {
+  if (previewViewport) previewViewport.scrollBy({ left: 320, behavior: "smooth" });
+});
+
 updateZoomLabel();
 
 /* =========================
@@ -198,8 +228,9 @@ function createReportPage(items, pageIndex, totalPages, settings, exportMode = f
   page.className = `report-page ${settings.border} ${settings.fit} ${settings.imageBorder ? "" : "no-image-border"}`;
   page.dataset.page = String(pageIndex + 1);
 
-  page.style.width = "210mm";
-  page.style.height = "297mm";
+    const dimensions = getPageDimensions(settings);
+  page.style.width = dimensions.width + "mm";
+  page.style.height = dimensions.height + "mm";
 
   const header = settings.header
     ? `<div class="report-header">${escapeHTML(settings.header)}</div>`
@@ -227,7 +258,7 @@ function createReportPage(items, pageIndex, totalPages, settings, exportMode = f
       style="grid-template-columns:repeat(${settings.cols},minmax(0,1fr));grid-template-rows:repeat(${settings.rows},minmax(0,1fr));">
 
       ${items.map(item => `
-            <div class="report-item" data-photo-id="${item.id}">
+            <div class="report-item" data-photo-id="${item.id}" draggable="${!exportMode ? "true" : "false"}">
 
               <div class="report-image-wrap">
 
@@ -235,11 +266,19 @@ function createReportPage(items, pageIndex, totalPages, settings, exportMode = f
                   class="report-image ${settings.imageBorder ? "" : "no-image-border"}"
                   src="${item.image}"
                   alt="${escapeHTML(item.title || "Photo")}"
+                  style="transform: rotate(${Number(item.rotation || 0)}deg); transition: transform .2s ease;"
                 >
 
                 ${!exportMode ? `
                   <div class="photo-action-overlay">
                     <div class="photo-action-buttons">
+
+                      <button type="button"
+                        class="photo-action-btn rotate-photo-btn"
+                        data-action="rotate"
+                        data-id="${item.id}">
+                        ↻ Rotate 90°
+                      </button>
 
                       <button type="button"
                         class="photo-action-btn edit-photo-btn"
@@ -285,19 +324,19 @@ function createReportPage(items, pageIndex, totalPages, settings, exportMode = f
             </div>
           `).join("")}
 
-              </div>
+    </div>
 
-              ${pageNumber}
-              ${footer}
-            `;
+    ${pageNumber}
+    ${footer}
+  `;
 
-            if (exportMode) {
-              page.style.margin = "0";
-              page.style.boxShadow = "none";
-            }
+  if (exportMode) {
+    page.style.margin = "0";
+    page.style.boxShadow = "none";
+  }
 
-            return page;
-          }
+  return page;
+}
 
 /* =========================
    RENDER PREVIEW
@@ -319,7 +358,7 @@ function renderPreview() {
     previewPages.innerHTML = `
       <div class="empty-state" style="background:white;max-width:650px;width:100%;">
         <div class="empty-icon">📄</div>
-        <strong>Your A4 report preview will appear here</strong>
+        <strong>Your report preview will appear here</strong>
         <span>Add images to start creating your report.</span>
       </div>`;
 
@@ -336,33 +375,34 @@ function renderPreview() {
 }
 
 function scalePreviewPages() {
-    const area = $("previewPages");
-    if (!area) return;
+  const area = $("previewPages");
+  if (!area) return;
 
-    const pages = area.querySelectorAll(".report-page");
-    if (!pages.length) return;
+  const pages = area.querySelectorAll(".report-page");
+  if (!pages.length) return;
 
-    const container = area.closest(".preview-area") || area;
-    const availableWidth = Math.max(100, container.clientWidth - 16);
-    const pageWidth = 794; // A4 preview base width in pixels
+  const container = area.closest(".preview-area") || area;
+  const styles = window.getComputedStyle(container);
+  const horizontalPadding =
+    (parseFloat(styles.paddingLeft) || 0) +
+    (parseFloat(styles.paddingRight) || 0);
+  const availableWidth = Math.max(100, container.clientWidth - horizontalPadding - 8);
+  const settings = getSettings();
+  const dimensions = getPageDimensions(settings);
+  const pageWidth = dimensions.width * 3.779527559;
 
-    const isMobile = window.innerWidth <= 768;
+  // Fit the complete sheet into the preview viewport on desktop and mobile.
+  // Zoom can enlarge it again; the preview area remains horizontally scrollable.
+  const fitScale = Math.min(1, availableWidth / pageWidth);
+  const scale = fitScale * previewZoom;
 
-    // Mobile: fit page within available screen width.
-    // Desktop: keep natural scale, with zoom support.
-    const fitScale = Math.min(1, availableWidth / pageWidth);
-    const scale = isMobile
-        ? fitScale * previewZoom
-        : Math.min(1, fitScale) * previewZoom;
+  pages.forEach(page => {
+    page.style.transform = `scale(${scale})`;
+    page.style.transformOrigin = "top center";
 
-    pages.forEach(page => {
-        page.style.transform = `scale(${scale})`;
-        page.style.transformOrigin = "top center";
-
-        // Adjust space occupied by scaled page
-        const originalHeight = 1123; // A4 base height in pixels
-        page.style.marginBottom = `${originalHeight * (scale - 1)}px`;
-    });
+    const originalHeight = dimensions.height * 3.779527559;
+    page.style.marginBottom = `${originalHeight * (scale - 1)}px`;
+  });
 }
 
 function renderAll() {
@@ -371,7 +411,6 @@ function renderAll() {
 
 $("refreshPreviewBtn").addEventListener("click", renderAll);
 window.addEventListener("resize", scalePreviewPages);
-
 /* =========================
    BUILD EXPORT PAGES
    PDF IMAGE VISIBILITY FIX
@@ -387,17 +426,11 @@ function buildExportPages() {
 
   const wrapper = document.createElement("div");
 
-  /*
-    IMPORTANT:
-    Keep export pages inside the visible browser area.
-    html2canvas can fail to capture content positioned
-    far outside the viewport.
-  */
-
   wrapper.style.position = "fixed";
   wrapper.style.left = "0";
   wrapper.style.top = "0";
-  wrapper.style.width = "210mm";
+  const exportDimensions = getPageDimensions(settings);
+  wrapper.style.width = exportDimensions.width + "mm";
   wrapper.style.margin = "0";
   wrapper.style.padding = "0";
   wrapper.style.background = "#ffffff";
@@ -416,11 +449,11 @@ function buildExportPages() {
       true
     );
 
-    page.style.width = "210mm";
-    page.style.minWidth = "210mm";
-    page.style.height = "297mm";
-    page.style.minHeight = "297mm";
-    page.style.maxHeight = "297mm";
+    page.style.width = exportDimensions.width + "mm";
+    page.style.minWidth = exportDimensions.width + "mm";
+    page.style.height = exportDimensions.height + "mm";
+    page.style.minHeight = exportDimensions.height + "mm";
+    page.style.maxHeight = exportDimensions.height + "mm";
     page.style.transform = "none";
     page.style.transformOrigin = "top left";
     page.style.margin = "0";
@@ -506,10 +539,8 @@ async function waitForImages(container) {
   return true;
 }
 
-
 /* =========================
    PDF EXPORT - DIRECT IMAGE RENDERING
-   Does not use html2canvas
 ========================= */
 
 function loadImageForPdf(dataUrl) {
@@ -534,7 +565,8 @@ function loadImageForPdf(dataUrl) {
 }
 
 function getPdfImageData(img, widthMm, heightMm, fitMode) {
-  const scale = 5;
+  // High-resolution PDF rendering
+  const scale = 7;
 
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(widthMm * scale));
@@ -590,7 +622,7 @@ function getPdfImageData(img, widthMm, heightMm, fitMode) {
     ctx.drawImage(img, x, y, drawWidth, drawHeight);
   }
 
-  return canvas.toDataURL("image/jpeg", 0.95);
+  return canvas.toDataURL("image/jpeg", 0.98);
 }
 
 function drawPdfPageBorder(pdf, borderStyle) {
@@ -605,13 +637,15 @@ function drawPdfPageBorder(pdf, borderStyle) {
 
   if (!style) return;
 
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
   pdf.setDrawColor(style.color);
   pdf.setLineWidth(style.width);
-  pdf.rect(8, 8, 194, 281);
+  pdf.rect(8, 8, pageWidth - 16, pageHeight - 16);
 
   if (borderStyle === "border-double") {
     pdf.setLineWidth(0.4);
-    pdf.rect(10, 10, 190, 277);
+    pdf.rect(10, 10, pageWidth - 20, pageHeight - 20);
   }
 }
 
@@ -628,7 +662,6 @@ function drawPdfText(pdf, text, x, y, maxWidth, fontSize, align = "left") {
 
   return lines.length;
 }
-
 async function generateDirectPdf() {
   const jsPDFClass = window.jspdf && window.jspdf.jsPDF;
 
@@ -646,33 +679,31 @@ async function generateDirectPdf() {
   );
 
   const pdf = new jsPDFClass({
-    orientation: "portrait",
+    orientation: settings.orientation,
     unit: "mm",
-    format: "a4",
+    format: settings.paperSize,
     compress: true
   });
 
-  const PAGE_WIDTH = 210;
-  const PAGE_HEIGHT = 297;
+  const pageDimensions = getPageDimensions(settings);
+  const PAGE_WIDTH = pageDimensions.width;
+  const PAGE_HEIGHT = pageDimensions.height;
 
   const marginX = 13;
   const contentWidth = PAGE_WIDTH - marginX * 2;
 
   for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
     if (pageIndex > 0) {
-      pdf.addPage("a4", "portrait");
+      pdf.addPage(settings.paperSize, settings.orientation);
     }
 
     const pageItems = pages[pageIndex];
 
-    // White background
     pdf.setFillColor(255, 255, 255);
     pdf.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, "F");
 
-    // Page border
     drawPdfPageBorder(pdf, settings.border);
 
-    // Header
     let contentTop = 10;
 
     if (settings.header) {
@@ -692,11 +723,10 @@ async function generateDirectPdf() {
       contentTop = Math.max(25, 15 + headerLines.length * 6 + 4);
     }
 
-    // Footer reserved space
     const footerRequired =
       settings.footer || settings.showDate || settings.pageNumbers;
 
-    const contentBottom = footerRequired ? 275 : 285;
+    const contentBottom = footerRequired ? PAGE_HEIGHT - 28 : PAGE_HEIGHT - 12;
     const contentHeight = contentBottom - contentTop;
 
     const gap = 4;
@@ -715,142 +745,110 @@ async function generateDirectPdf() {
       const x = marginX + col * (cellWidth + gap);
       const y = contentTop + row * (cellHeight + gap);
 
-      // Cell border - controlled by Image Border setting
-        if (settings.imageBorder) {
-          pdf.setDrawColor(184, 184, 184);
-          pdf.setLineWidth(0.25);
-          pdf.rect(x, y, cellWidth, cellHeight);
-        }
+      if (settings.imageBorder) {
+        pdf.setDrawColor(184, 184, 184);
+        pdf.setLineWidth(0.25);
+        pdf.rect(x, y, cellWidth, cellHeight);
+      }
 
-      // =========================
-        // IMAGE, TITLE & REMARK
-        // Title will appear below image
-        // =========================
+      const titleLines = [];
 
-        const titleLines = [];
+      if (item.title) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(9);
 
-        if (item.title) {
-          pdf.setFont("helvetica", "bold");
-          pdf.setFontSize(9);
-
-          const lines = pdf.splitTextToSize(
-            item.title,
-            cellWidth - 6
-          );
-
-          titleLines.push(...lines.slice(0, 2));
-        }
-
-        // Title height (below image)
-        const titleHeight = titleLines.length
-          ? Math.max(8, titleLines.length * 4 + 2)
-          : 0;
-
-        // Remark area
-        let remarkHeight = 0;
-        let remarkLines = [];
-
-        if (item.remark) {
-          pdf.setFont("helvetica", "normal");
-          pdf.setFontSize(8);
-
-          remarkLines = pdf.splitTextToSize(
-            "Remark: " + item.remark,
-            cellWidth - 5
-          );
-
-          remarkLines = remarkLines.slice(0, 4);
-
-          remarkHeight = Math.max(
-            7,
-            remarkLines.length * 3.5 + 3
-          );
-        }
-
-        // Image area
-        const imageX = x + 2;
-        const imageY = y + 2;
-        const imageWidth = cellWidth - 4;
-
-        const imageHeight = Math.max(
-          5,
-          cellHeight - titleHeight - remarkHeight - 6
+        const lines = pdf.splitTextToSize(
+          item.title,
+          cellWidth - 6
         );
 
-        // Load and draw image
-        const img = await loadImageForPdf(item.image);
+        titleLines.push(...lines.slice(0, 2));
+      }
 
-        const imageData = getPdfImageData(
-          img,
-          imageWidth,
-          imageHeight,
-          settings.fit
+      const titleHeight = titleLines.length
+        ? Math.max(8, titleLines.length * 4 + 2)
+        : 0;
+
+      let remarkHeight = 0;
+      let remarkLines = [];
+
+      if (item.remark) {
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(8);
+
+        remarkLines = pdf.splitTextToSize(
+          "Remark: " + item.remark,
+          cellWidth - 5
         );
 
-        pdf.addImage(
-          imageData,
-          "JPEG",
-          imageX,
-          imageY,
-          imageWidth,
-          imageHeight,
-          undefined,
-          "FAST"
+        remarkLines = remarkLines.slice(0, 4);
+
+        remarkHeight = Math.max(
+          7,
+          remarkLines.length * 3.5 + 3
+        );
+      }
+
+      const imageX = x + 2;
+      const imageY = y + 2;
+      const imageWidth = cellWidth - 4;
+
+      const imageHeight = Math.max(
+        5,
+        cellHeight - titleHeight - remarkHeight - 6
+      );
+
+      const pdfSource = await getRotatedImageData(item);
+      const img = await loadImageForPdf(pdfSource);
+
+      const imageData = getPdfImageData(
+        img,
+        imageWidth,
+        imageHeight,
+        settings.fit
+      );
+
+      pdf.addImage(
+        imageData,
+        "JPEG",
+        imageX,
+        imageY,
+        imageWidth,
+        imageHeight,
+        undefined,
+        "FAST"
+      );
+
+      if (titleLines.length) {
+        const titleY = imageY + imageHeight + 1;
+
+        pdf.setFillColor(243, 244, 246);
+        pdf.rect(
+          x + 2,
+          titleY,
+          cellWidth - 4,
+          titleHeight,
+          "F"
         );
 
-        // =========================
-        // TITLE BELOW IMAGE
-        // =========================
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(9);
+        pdf.setTextColor(25, 25, 25);
 
-        if (titleLines.length) {
-          const titleY = imageY + imageHeight + 1;
+        pdf.text(
+          titleLines,
+          x + cellWidth / 2,
+          titleY + titleHeight / 2,
+          {
+            align: "center",
+            baseline: "middle"
+          }
+        );
+      }
 
-          // Title background
-          pdf.setFillColor(243, 244, 246);
-          pdf.rect(
-            x + 2,
-            titleY,
-            cellWidth - 4,
-            titleHeight,
-            "F"
-          );
-
-          pdf.setFont("helvetica", "bold");
-          pdf.setFontSize(9);
-          pdf.setTextColor(25, 25, 25);
-
-          pdf.text(
-            titleLines,
-            x + cellWidth / 2,
-            titleY + titleHeight / 2,
-            {
-              align: "center",
-              baseline: "middle"
-            }
-          );
-        }
-
-        // =========================
-        // REMARK BELOW TITLE
-        // =========================
-
-        if (remarkLines.length) {
-          const remarkY = y + cellHeight - remarkHeight + 2;
-
-          pdf.setFont("helvetica", "normal");
-          pdf.setFontSize(8);
-          pdf.setTextColor(40, 40, 40);
-
-          pdf.text(
-            remarkLines,
-            x + 2,
-            remarkY,
-            { baseline: "top" }
-          );
-        }
-
-      // Remark text
       if (remarkLines.length) {
+        const remarkY = y + cellHeight - remarkHeight + 2;
+
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(8);
         pdf.setTextColor(40, 40, 40);
@@ -858,20 +856,19 @@ async function generateDirectPdf() {
         pdf.text(
           remarkLines,
           x + 2,
-          y + cellHeight - remarkHeight + 2,
+          remarkY,
           { baseline: "top" }
         );
       }
+
     }
 
-    // Page number and footer
     const footerParts = [];
 
     if (settings.footer) footerParts.push(settings.footer);
     if (settings.showDate) footerParts.push("Date: " + getDateString());
 
     if (settings.pageNumbers) {
-      // Page number is displayed separately.
       pdf.setFont("helvetica", "normal");
       pdf.setFontSize(8);
       pdf.setTextColor(100, 100, 100);
@@ -879,7 +876,7 @@ async function generateDirectPdf() {
       pdf.text(
         "Page " + (pageIndex + 1) + " of " + pages.length,
         PAGE_WIDTH - 14,
-        280,
+        PAGE_HEIGHT - 14,
         { align: "right" }
       );
     }
@@ -892,7 +889,7 @@ async function generateDirectPdf() {
       pdf.text(
         pdf.splitTextToSize(footerParts.join(" | "), contentWidth),
         PAGE_WIDTH / 2,
-        286,
+        PAGE_HEIGHT - 14,
         { align: "center" }
       );
     }
@@ -900,12 +897,11 @@ async function generateDirectPdf() {
 
   pdf.setProperties({
     title: "Photo Report",
-    subject: "A4 Photo Documentation Report",
+    subject: "Photo Documentation Report",
     creator: "Photo Report Maker"
-});
+  });
 
-// PDF open at 100% zoom
-pdf.setDisplayMode(1, "continuous", "UseNone");
+  pdf.setDisplayMode(1, "continuous", "UseNone");
 
   pdf.save(
     "Photo-Report-" +
@@ -948,14 +944,38 @@ $("downloadPdfBtn").addEventListener("click", async () => {
     button.textContent = original;
   }
 });
-
-
-
-
 /* =========================
-   WORD EXPORT - REAL DOCX
-   PDF CODE REMAINS UNCHANGED
+   PHOTO ROTATION + QUALITY HELPERS
 ========================= */
+
+async function getRotatedImageData(item) {
+  const angle = ((Number(item.rotation || 0) % 360) + 360) % 360;
+  if (!angle) return item.image;
+
+  const img = await loadImageForPdf(item.image);
+  const swap = angle === 90 || angle === 270;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = swap ? img.naturalHeight : img.naturalWidth;
+  canvas.height = swap ? img.naturalWidth : img.naturalHeight;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Could not rotate photo.");
+
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(angle * Math.PI / 180);
+  ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+
+  const mime = item.image.substring(
+    item.image.indexOf(":") + 1,
+    item.image.indexOf(";")
+  );
+
+  return canvas.toDataURL(
+    mime && mime.toLowerCase().includes("png") ? "image/png" : "image/jpeg",
+    0.98
+  );
+}
 
 function loadImageForWord(dataUrl) {
   return new Promise((resolve, reject) => {
@@ -1002,9 +1022,9 @@ async function createWordImage(
   ImageRun,
   showBorder = true
 ) {
-  const img = await loadImageForWord(item.image);
+  const wordSource = await getRotatedImageData(item);
+  const img = await loadImageForWord(wordSource);
 
-  // Maintain original image aspect ratio
   const ratio = Math.min(
     maxWidth / img.naturalWidth,
     maxHeight / img.naturalHeight,
@@ -1014,18 +1034,17 @@ async function createWordImage(
   const width = Math.max(1, Math.round(img.naturalWidth * ratio));
   const height = Math.max(1, Math.round(img.naturalHeight * ratio));
 
-  let imageData = dataUrlToUint8Array(item.image);
+  let imageData = dataUrlToUint8Array(wordSource);
 
-  let mime = item.image.substring(
-    item.image.indexOf(":") + 1,
-    item.image.indexOf(";")
+  let mime = wordSource.substring(
+    wordSource.indexOf(":") + 1,
+    wordSource.indexOf(";")
   );
 
   let imageType = mime.toLowerCase().includes("png")
     ? "png"
     : "jpg";
 
-  // Add optional border to image itself
   if (showBorder) {
     const canvas = document.createElement("canvas");
 
@@ -1038,14 +1057,11 @@ async function createWordImage(
       throw new Error("Could not prepare Word image.");
     }
 
-    // White background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
 
-    // Draw image
     ctx.drawImage(img, 0, 0, width, height);
 
-    // Draw border inside image bounds
     ctx.strokeStyle = "#505050";
     ctx.lineWidth = Math.max(1, Math.round(width / 500));
     ctx.strokeRect(
@@ -1055,7 +1071,6 @@ async function createWordImage(
       height - ctx.lineWidth
     );
 
-    // Convert to PNG with border
     const borderedDataUrl = canvas.toDataURL("image/png");
 
     imageData = dataUrlToUint8Array(borderedDataUrl);
@@ -1071,7 +1086,6 @@ async function createWordImage(
     type: imageType
   });
 }
-
 async function generateWordDocument() {
   if (!window.docx) {
     throw new Error(
@@ -1092,7 +1106,8 @@ async function generateWordDocument() {
     WidthType,
     VerticalAlign,
     BorderStyle,
-    PageBreak
+    PageBreak,
+    PageOrientation
   } = window.docx;
 
   const settings = getSettings();
@@ -1102,17 +1117,15 @@ async function generateWordDocument() {
     getCapacity(settings)
   );
 
-  const pageWidth = 11906;
-  const pageHeight = 16838;
-
+  const wordDimensions = getPageDimensions(settings);
+  const pageWidth = Math.round(wordDimensions.width / 25.4 * 1440);
+  const pageHeight = Math.round(wordDimensions.height / 25.4 * 1440);
   const margin = 720;
 
   const contentWidth = pageWidth - margin * 2;
   const contentHeight = pageHeight - margin * 2;
 
-  const columnWidth = Math.floor(
-    contentWidth / settings.cols
-  );
+  const columnWidth = Math.floor(contentWidth / settings.cols);
 
   const maxImageWidth = Math.max(
     40,
@@ -1152,7 +1165,6 @@ async function generateWordDocument() {
   for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
     const pageItems = pages[pageIndex];
 
-    // Start each report page on a new Word page
     if (pageIndex > 0) {
       children.push(
         new Paragraph({
@@ -1161,7 +1173,6 @@ async function generateWordDocument() {
       );
     }
 
-    // Header
     if (settings.header) {
       children.push(
         new Paragraph({
@@ -1218,7 +1229,6 @@ async function generateWordDocument() {
 
         const cellContent = [];
 
-        // Embedded image with fixed dimensions
         cellContent.push(
           new Paragraph({
             alignment: AlignmentType.CENTER,
@@ -1229,25 +1239,24 @@ async function generateWordDocument() {
           })
         );
 
-        // Photo title BELOW image (optional)
-              if (item.title) {
-                cellContent.push(
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: {
-                      before: 80,
-                      after: 120
-                    },
-                    children: [
-                      new TextRun({
-                        text: item.title,
-                        bold: true,
-                        size: 20
-                      })
-                    ]
-                  })
-                );
-              }
+        if (item.title) {
+          cellContent.push(
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              spacing: {
+                before: 80,
+                after: 120
+              },
+              children: [
+                new TextRun({
+                  text: item.title,
+                  bold: true,
+                  size: 20
+                })
+              ]
+            })
+          );
+        }
 
         // Remark
         if (item.remark) {
@@ -1299,7 +1308,6 @@ async function generateWordDocument() {
       );
     }
 
-    // Photo grid
     children.push(
       new Table({
         width: {
@@ -1311,8 +1319,7 @@ async function generateWordDocument() {
         rows: tableRows
       })
     );
-
-    // Footer
+        // Footer
     const footerParts = [];
 
     if (settings.footer) {
@@ -1347,14 +1354,26 @@ async function generateWordDocument() {
     }
   }
 
+  // docx@8.5.0 applies the orientation by swapping the supplied
+  // portrait-based page dimensions internally. Pass the paper's base
+  // (portrait) dimensions here; use the already-oriented dimensions above
+  // only for calculating the report content/table sizes.
+  const basePaperDimensions =
+    PAPER_SIZES_MM[settings.paperSize] || PAPER_SIZES_MM.a4;
+  const wordBaseWidth = Math.round(basePaperDimensions[0] / 25.4 * 1440);
+  const wordBaseHeight = Math.round(basePaperDimensions[1] / 25.4 * 1440);
+
   const doc = new Document({
     sections: [
       {
         properties: {
           page: {
             size: {
-              width: pageWidth,
-              height: pageHeight
+              width: wordBaseWidth,
+              height: wordBaseHeight,
+              orientation: settings.orientation === "landscape"
+                ? PageOrientation.LANDSCAPE
+                : PageOrientation.PORTRAIT
             },
             margin: {
               top: margin,
@@ -1425,6 +1444,156 @@ $("downloadDocBtn").addEventListener("click", async () => {
   }
 });
 
+/* =========================
+   DRAG & DROP PHOTO REORDER (SWAP)
+========================= */
+
+(function addPhotoDragStyles() {
+  if (document.getElementById("photo-drag-swap-styles")) return;
+
+  const style = document.createElement("style");
+  style.id = "photo-drag-swap-styles";
+
+  style.textContent = `
+    #previewPages .report-item[draggable="true"] {
+      cursor: grab;
+    }
+
+    #previewPages .report-item.photo-dragging {
+      opacity: .45;
+      cursor: grabbing;
+    }
+
+    #previewPages .report-item.photo-drop-target {
+      outline: 3px dashed #1764df;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
+
+let draggedPhotoId = null;
+
+// Drag start
+previewPages.addEventListener("dragstart", function (e) {
+  const reportItem = e.target.closest(
+    ".report-item[draggable='true']"
+  );
+
+  const imageWrap = e.target.closest(".report-image-wrap");
+
+  // Drag photo only, not action buttons
+  if (
+    !reportItem ||
+    !imageWrap ||
+    e.target.closest("button, input")
+  ) {
+    e.preventDefault();
+    return;
+  }
+
+  draggedPhotoId = reportItem.dataset.photoId;
+
+  reportItem.classList.add("photo-dragging");
+
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", draggedPhotoId);
+  }
+});
+
+// Highlight drop target
+previewPages.addEventListener("dragover", function (e) {
+  const targetItem = e.target.closest(
+    ".report-item[draggable='true']"
+  );
+
+  if (
+    !draggedPhotoId ||
+    !targetItem ||
+    targetItem.dataset.photoId === draggedPhotoId
+  ) {
+    return;
+  }
+
+  e.preventDefault();
+
+  if (e.dataTransfer) {
+    e.dataTransfer.dropEffect = "move";
+  }
+
+  previewPages
+    .querySelectorAll(".photo-drop-target")
+    .forEach(el => {
+      el.classList.remove("photo-drop-target");
+    });
+
+  targetItem.classList.add("photo-drop-target");
+});
+
+// Swap two photos
+previewPages.addEventListener("drop", function (e) {
+  const targetItem = e.target.closest(
+    ".report-item[draggable='true']"
+  );
+
+  if (!draggedPhotoId || !targetItem) return;
+
+  e.preventDefault();
+
+  const targetPhotoId = targetItem.dataset.photoId;
+
+  if (
+    !targetPhotoId ||
+    targetPhotoId === draggedPhotoId
+  ) {
+    return;
+  }
+
+  const fromIndex = reportItems.findIndex(
+    item => String(item.id) === String(draggedPhotoId)
+  );
+
+  const toIndex = reportItems.findIndex(
+    item => String(item.id) === String(targetPhotoId)
+  );
+
+  if (fromIndex < 0 || toIndex < 0) return;
+
+  // Swap entire photo records.
+  // Image, title, remark and rotation remain together.
+  [
+    reportItems[fromIndex],
+    reportItems[toIndex]
+  ] = [
+    reportItems[toIndex],
+    reportItems[fromIndex]
+  ];
+
+  draggedPhotoId = null;
+
+  // Refresh preview and page layout
+  renderAll();
+});
+
+// Clean drag styling
+previewPages.addEventListener("dragend", function () {
+  draggedPhotoId = null;
+
+  previewPages
+    .querySelectorAll(
+      ".photo-dragging, .photo-drop-target"
+    )
+    .forEach(el => {
+      el.classList.remove(
+        "photo-dragging",
+        "photo-drop-target"
+      );
+    });
+});
+
 /* =========================================
    A4 PREVIEW PHOTO ACTIONS - OVERLAY
 ========================================= */
@@ -1432,19 +1601,29 @@ $("downloadDocBtn").addEventListener("click", async () => {
 previewPages.addEventListener("click", async function (e) {
   const actionButton = e.target.closest("[data-action]");
   const photoWrap = e.target.closest(".report-image-wrap");
-  const photoItem = photoWrap ? photoWrap.closest(".report-item") : null;
+  const photoItem = photoWrap
+    ? photoWrap.closest(".report-item")
+    : null;
 
-  // Action button click
   if (actionButton) {
     e.stopPropagation();
 
     const id = actionButton.dataset.id;
-    const itemIndex = reportItems.findIndex(item => String(item.id) === String(id));
+    const itemIndex = reportItems.findIndex(
+      item => String(item.id) === String(id)
+    );
 
     if (itemIndex === -1) return;
 
     const item = reportItems[itemIndex];
     const action = actionButton.dataset.action;
+
+    // ROTATE PHOTO CLOCKWISE 90 DEGREES
+    if (action === "rotate") {
+      item.rotation = ((Number(item.rotation || 0) + 90) % 360);
+      renderAll();
+      return;
+    }
 
     // EDIT TITLE & REMARK
     if (action === "edit") {
@@ -1482,7 +1661,9 @@ previewPages.addEventListener("click", async function (e) {
 
   // Tap photo to show/hide overlay
   if (photoItem) {
-    const alreadyVisible = photoItem.classList.contains("photo-actions-visible");
+    const alreadyVisible = photoItem.classList.contains(
+      "photo-actions-visible"
+    );
 
     // Hide overlays on all photos first
     previewPages.querySelectorAll(".photo-actions-visible")
@@ -1505,19 +1686,24 @@ previewPages.addEventListener("change", async function (e) {
 
   if (!file || !file.type.startsWith("image/")) return;
 
-  const index = reportItems.findIndex(item => String(item.id) === String(id));
+  const index = reportItems.findIndex(
+    item => String(item.id) === String(id)
+  );
+
   if (index === -1) return;
 
   try {
     const imageData = await readImageFile(file);
 
     reportItems[index].image = imageData;
+    reportItems[index].rotation = 0;
     reportItems[index].filename = file.name;
 
     renderAll();
 
   } catch (error) {
     alert("Photo replacement failed: " + error.message);
+
   } finally {
     fileInput.value = "";
   }
@@ -1530,4 +1716,3 @@ previewPages.addEventListener("change", async function (e) {
 renderAll();
 
 })();
-

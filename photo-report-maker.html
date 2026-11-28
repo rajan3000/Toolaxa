@@ -183,6 +183,23 @@ gtag('config', 'G-05KPNRM3X5');
           <div class="stat" id="totalImages">Images: 0</div>
           <div class="stat" id="totalPages">Pages: 0</div>
           <div class="stat" id="pageCapacity">Per page: 4</div>
+          <div class="stat stats-setting">
+            <label for="pageOrientation">Layout</label>
+            <select id="pageOrientation" aria-label="Page layout">
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+          <div class="stat stats-setting">
+            <label for="paperSize">Paper Size</label>
+            <select id="paperSize" aria-label="Paper size">
+              <option value="a4" selected>A4</option>
+              <option value="a3">A3</option>
+              <option value="letter">Letter</option>
+              <option value="legal">Legal</option>
+              <option value="tabloid">Tabloid</option>
+            </select>
+          </div>
         </div>
 
         <div class="preview-area" id="previewPages">
@@ -208,6 +225,14 @@ gtag('config', 'G-05KPNRM3X5');
       </div>
 
       <div class="preview-zoom-controls" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+
+        <button type="button" id="panLeftBtn" class="btn btn-secondary" aria-label="Move preview left" title="Move preview left">
+          ◀ Left
+        </button>
+
+        <button type="button" id="panRightBtn" class="btn btn-secondary" aria-label="Move preview right" title="Move preview right">
+          Right ▶
+        </button>
 
         <button type="button" id="zoomOutBtn" class="btn btn-secondary" aria-label="Zoom out">
           −
