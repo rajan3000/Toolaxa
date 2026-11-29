@@ -6,28 +6,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO -->
     <title>About Us | Toolaxa - Free Online Tools & Digital Solutions</title>
 
-    <meta name="description" content="Discover Toolaxa, an independent digital platform founded by Mr. Rajan. Explore free online calculators, image tools and smart digital utilities designed to simplify everyday tasks.">
-
-    <meta name="keywords" content="About Toolaxa, Toolaxa, online tools, free online calculators, image tools, digital utilities, Mr Rajan, Founder of Toolaxa">
-
-    <meta name="author" content="Mr. Rajan - Founder & CEO, Toolaxa">
+    <meta name="description" content="Learn about Toolaxa, an independent digital platform founded by Mr. Rajan, offering free online calculators, image tools, PDF utilities and practical digital solutions.">
+    <meta name="keywords" content="About Toolaxa, Toolaxa, online tools, free online calculators, image tools, PDF utilities, digital tools">
+    <meta name="author" content="Mr. Rajan, Founder of Toolaxa">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#155eef">
 
     <link rel="canonical" href="https://toolaxa.com/about.html">
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="About Toolaxa | Smart Digital Solutions">
     <meta property="og:description" content="Meet the vision behind Toolaxa. Discover our mission, technology and commitment to building useful online tools.">
     <meta property="og:url" content="https://toolaxa.com/about.html">
     <meta property="og:site_name" content="Toolaxa">
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="About Toolaxa">
     <meta name="twitter:description" content="Smart digital solutions and useful online tools for everyone.">
@@ -50,21 +45,17 @@
         "@type": "Organization",
         "name": "Toolaxa",
         "url": "https://toolaxa.com/",
-        "description": "Toolaxa is an independent digital platform providing useful online calculators, image tools and digital utilities.",
+        "logo": "https://toolaxa.com/assets/images/favicon.png",
+        "description": "Toolaxa is an independent digital platform offering free online calculators, image tools, PDF utilities and practical digital solutions.",
         "founder": {
             "@type": "Person",
             "name": "Mr. Rajan",
-            "jobTitle": "Founder & CEO, Lead Developer and Chief Engineer"
+            "jobTitle": "Founder & CEO"
         }
     }
     </script>
 
     <style>
-
-        /* =========================
-           GLOBAL
-        ========================= */
-
         * {
             margin: 0;
             padding: 0;
@@ -73,20 +64,6 @@
 
         html {
             scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Inter, Arial, Helvetica, sans-serif;
-            background: #f6f8fc;
-            color: #18243a;
-            line-height: 1.7;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            text-decoration: none;
         }
 
         :root {
@@ -100,23 +77,34 @@
             --light: #eff5ff;
         }
 
+        body {
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            background: #f6f8fc;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
         .container {
             width: 100%;
             max-width: 1160px;
             margin: auto;
-            padding-left: 24px;
-            padding-right: 24px;
+            padding: 0 24px;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
+        /* HEADER */
 
         .header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255,255,255,0.97);
+            background: rgba(255,255,255,.97);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
@@ -163,7 +151,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             padding: 10px 19px;
             background: var(--primary);
             color: white;
@@ -178,9 +165,7 @@
             transform: translateY(-2px);
         }
 
-        /* =========================
-           HERO
-        ========================= */
+        /* HERO */
 
         .hero {
             position: relative;
@@ -191,24 +176,24 @@
             padding: 85px 24px 90px;
         }
 
-        .hero::before {
+        .hero::before,
+        .hero::after {
             content: "";
             position: absolute;
-            width: 350px;
-            height: 350px;
             border-radius: 50%;
             background: rgba(255,255,255,.06);
+        }
+
+        .hero::before {
+            width: 350px;
+            height: 350px;
             top: -180px;
             left: -80px;
         }
 
         .hero::after {
-            content: "";
-            position: absolute;
             width: 400px;
             height: 400px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.05);
             bottom: -270px;
             right: -100px;
         }
@@ -253,9 +238,7 @@
             color: #dce7fa;
         }
 
-        /* =========================
-           MAIN
-        ========================= */
+        /* SECTIONS */
 
         main {
             flex: 1;
@@ -293,9 +276,7 @@
             color: var(--muted);
         }
 
-        /* =========================
-           ABOUT INTRO
-        ========================= */
+        /* INTRO */
 
         .intro-card {
             background: white;
@@ -321,9 +302,7 @@
             margin-bottom: 0;
         }
 
-        /* =========================
-           FOUNDER PROFILE
-        ========================= */
+        /* FOUNDER */
 
         .founder-section {
             background: white;
@@ -410,9 +389,7 @@
             margin: 16px 0;
         }
 
-        /* =========================
-           MISSION & VISION
-        ========================= */
+        /* MISSION & VISION */
 
         .mv-grid {
             display: grid;
@@ -458,9 +435,7 @@
             line-height: 1.9;
         }
 
-        /* =========================
-           CORE VALUES
-        ========================= */
+        /* CORE VALUES */
 
         .values-grid {
             display: grid;
@@ -498,9 +473,7 @@
             color: var(--muted);
         }
 
-        /* =========================
-           WHAT WE OFFER
-        ========================= */
+        /* SERVICES */
 
         .tools-section {
             background: white;
@@ -508,25 +481,47 @@
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 17px;
         }
 
         .tool-item {
+            position: relative;
+            min-width: 0;
+            min-height: 76px;
             display: flex;
             align-items: center;
             gap: 13px;
             background: #f8faff;
-            padding: 17px;
+            padding: 17px 15px 17px 48px;
             border: 1px solid var(--border);
             border-radius: 12px;
             transition: .25s;
+            color: var(--secondary);
         }
 
         .tool-item:hover {
             border-color: #b7d0ff;
             background: #eff5ff;
             transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(21,94,239,.07);
+        }
+
+        .tool-number {
+            position: absolute;
+            top: 10px;
+            left: 11px;
+            min-width: 27px;
+            height: 23px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: #e6efff;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
         }
 
         .tool-icon {
@@ -541,15 +536,57 @@
             font-size: 19px;
         }
 
-        .tool-item span:last-child {
+        .tool-name {
             color: var(--secondary);
             font-size: 13px;
             font-weight: 700;
+            line-height: 1.4;
         }
 
-        /* =========================
-           TECHNOLOGY
-        ========================= */
+        .tool-arrow {
+            margin-left: auto;
+            color: #8ba5cc;
+            font-size: 17px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tool-item:hover .tool-arrow {
+            color: var(--primary);
+        }
+
+        .show-more-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .show-more-btn {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            padding: 12px 27px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 750;
+            transition: .25s;
+        }
+
+        .show-more-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .tools-count {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* TECHNOLOGY */
 
         .technology-card {
             background: linear-gradient(135deg, #102344, #193f78);
@@ -589,9 +626,7 @@
             color: #e5efff;
         }
 
-        /* =========================
-           CONTACT CTA
-        ========================= */
+        /* CONTACT */
 
         .contact-card {
             text-align: center;
@@ -631,9 +666,7 @@
             transform: translateY(-2px);
         }
 
-        /* =========================
-           FOOTER
-        ========================= */
+        /* FOOTER */
 
         .footer {
             background: #101d33;
@@ -692,12 +725,9 @@
             font-size: 11px;
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================= */
+        /* RESPONSIVE */
 
         @media(max-width: 768px) {
-
             .section {
                 padding: 48px 0;
             }
@@ -722,7 +752,7 @@
             }
 
             .tools-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .values-grid {
@@ -740,7 +770,6 @@
         }
 
         @media(max-width: 520px) {
-
             .container {
                 padding-left: 15px;
                 padding-right: 15px;
@@ -866,7 +895,13 @@
             }
 
             .tool-item {
-                padding: 13px;
+                min-height: 68px;
+                padding: 13px 13px 13px 46px;
+            }
+
+            .tool-number {
+                top: 9px;
+                left: 10px;
             }
 
             .technology-card {
@@ -907,97 +942,55 @@
                 animation: none !important;
             }
         }
-
     </style>
-
 </head>
 
 <body>
 
     <!-- HEADER -->
-
     <header class="header">
-
         <nav class="nav">
-
-            <a href="index.html" class="logo" aria-label="Toolaxa Home">
-
+            <a href="/" class="logo" aria-label="Toolaxa Home">
                 <span class="logo-icon">T</span>
-
                 <span>Tool<span>axa</span></span>
-
             </a>
 
-            <a href="index.html" class="nav-btn">
-                ← Back to Home
-            </a>
-
+            <a href="/" class="nav-btn">← Back to Home</a>
         </nav>
-
     </header>
-
 
     <main>
 
         <!-- HERO -->
-
         <section class="hero">
-
             <div class="hero-content">
-
-                <span class="hero-label">
-                    ABOUT TOOLAXA
-                </span>
-
-                <h1>
-                    Technology Made
-                    <span>Simple.</span>
-                </h1>
-
+                <span class="hero-label">ABOUT TOOLAXA</span>
+                <h1>Technology Made <span>Simple.</span></h1>
                 <p>
                     We believe technology should make everyday life
                     easier. Toolaxa brings useful digital tools
                     together in one simple, accessible and
                     user-friendly platform.
                 </p>
-
             </div>
-
         </section>
 
-
         <!-- WHO WE ARE -->
-
         <section class="section">
-
             <div class="container">
-
                 <div class="section-heading">
-
-                    <div class="section-tag">
-                        OUR STORY
-                    </div>
-
+                    <div class="section-tag">OUR STORY</div>
                     <h2>Who We Are</h2>
-
-                    <p>
-                        A digital platform built around simplicity,
-                        usefulness and innovation.
-                    </p>
-
+                    <p>A digital platform built around simplicity, usefulness and innovation.</p>
                 </div>
 
-
                 <div class="intro-card">
-
                     <h2>Welcome to Toolaxa</h2>
-
                     <p>
                         Toolaxa is an independent digital platform
                         dedicated to making everyday digital tasks
                         easier, faster and more convenient.
                     </p>
-
                     <p>
                         Our platform brings together practical
                         online calculators, image utilities and
@@ -1005,350 +998,168 @@
                         accomplish common tasks without unnecessary
                         complexity.
                     </p>
-
                     <p>
                         We continuously aim to improve our tools,
                         user experience and technology to provide
                         a reliable and accessible online experience
                         across different devices.
                     </p>
-
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- FOUNDER PROFILE -->
-
         <section class="section founder-section">
-
             <div class="container">
-
                 <div class="section-heading">
-
-                    <div class="section-tag">
-                        THE PERSON BEHIND TOOLAXA
-                    </div>
-
+                    <div class="section-tag">THE PERSON BEHIND TOOLAXA</div>
                     <h2>Meet Our Founder</h2>
-
-                    <p>
-                        The vision and leadership behind
-                        the Toolaxa platform.
-                    </p>
-
+                    <p>The vision and leadership behind the Toolaxa platform.</p>
                 </div>
 
-
                 <div class="founder-card">
-
-                    <div class="founder-avatar"
-                         role="img"
-                         aria-label="Mr. Rajan initials avatar">
-
+                    <div class="founder-avatar" role="img" aria-label="Mr. Rajan initials avatar">
                         MR
-
                     </div>
 
-
                     <div class="founder-info">
-
-                        <span class="founder-tag">
-                            FOUNDER & LEADERSHIP
-                        </span>
-
+                        <span class="founder-tag">FOUNDER & LEADERSHIP</span>
                         <h2>Mr. Rajan</h2>
 
                         <div class="designation">
-
                             Founder & CEO<br>
-
-                            Lead Developer & Chief Engineer
-
+                            Founder & Platform Developer
                         </div>
 
                         <div class="founder-divider"></div>
 
                         <p>
-                            Leading the vision, development and
-                            technology behind Toolaxa, Mr. Rajan
-                            is committed to building practical,
-                            accessible and user-friendly digital
-                            solutions for everyone.
+                            “My goal with Toolaxa is to make everyday
+                            digital tasks simpler and more accessible.
+                            Technology should save time, solve problems,
+                            and be easy for everyone to use. I started
+                            Toolaxa with this idea, and I am continuously
+                            working to make it more useful, reliable,
+                            and user-friendly.”
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- MISSION AND VISION -->
-
         <section class="section">
-
             <div class="container">
-
                 <div class="section-heading">
-
-                    <div class="section-tag">
-                        OUR PURPOSE
-                    </div>
-
+                    <div class="section-tag">OUR PURPOSE</div>
                     <h2>Mission & Vision</h2>
-
-                    <p>
-                        What drives us and where we want to go.
-                    </p>
-
+                    <p>What drives us and where we want to go.</p>
                 </div>
 
-
                 <div class="mv-grid">
-
                     <div class="mv-card">
-
                         <div class="mv-icon">🎯</div>
-
                         <h3>Our Mission</h3>
-
                         <p>
                             To provide simple, useful and accessible
                             online tools that save time, reduce
                             complexity and make everyday digital
                             activities easier for everyone.
                         </p>
-
                     </div>
 
-
                     <div class="mv-card">
-
                         <div class="mv-icon">🚀</div>
-
                         <h3>Our Vision</h3>
-
                         <p>
                             To grow into a trusted digital platform
                             where people can find practical,
                             innovative and easy-to-use online
                             solutions for their everyday needs.
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
-
 
         <!-- CORE VALUES -->
-
         <section class="section founder-section">
-
             <div class="container">
-
                 <div class="section-heading">
-
-                    <div class="section-tag">
-                        WHAT WE BELIEVE IN
-                    </div>
-
+                    <div class="section-tag">WHAT WE BELIEVE IN</div>
                     <h2>Our Core Values</h2>
-
-                    <p>
-                        The principles that guide our platform
-                        and development approach.
-                    </p>
-
+                    <p>The principles that guide our platform and development approach.</p>
                 </div>
-
 
                 <div class="values-grid">
-
                     <div class="value-card">
-
                         <div class="value-icon">💡</div>
-
                         <h3>Simplicity</h3>
-
-                        <p>
-                            Making technology easy to understand
-                            and use.
-                        </p>
-
+                        <p>Making technology easy to understand and use.</p>
                     </div>
 
-
                     <div class="value-card">
-
                         <div class="value-icon">🔒</div>
-
                         <h3>Privacy</h3>
-
-                        <p>
-                            Respecting user privacy and
-                            responsible data handling.
-                        </p>
-
+                        <p>Respecting user privacy and responsible data handling.</p>
                     </div>
 
-
                     <div class="value-card">
-
                         <div class="value-icon">⚡</div>
-
                         <h3>Efficiency</h3>
-
-                        <p>
-                            Creating tools that help save
-                            time and effort.
-                        </p>
-
+                        <p>Creating tools that help save time and effort.</p>
                     </div>
 
-
                     <div class="value-card">
-
                         <div class="value-icon">🛠️</div>
-
                         <h3>Innovation</h3>
-
-                        <p>
-                            Continuously improving our
-                            technology and tools.
-                        </p>
-
+                        <p>Continuously improving our technology and tools.</p>
                     </div>
 
-
                     <div class="value-card">
-
                         <div class="value-icon">📱</div>
-
                         <h3>Accessibility</h3>
-
-                        <p>
-                            Building experiences for
-                            different devices and users.
-                        </p>
-
+                        <p>Building experiences for different devices and users.</p>
                     </div>
-
 
                     <div class="value-card">
-
                         <div class="value-icon">🤝</div>
-
                         <h3>User First</h3>
-
-                        <p>
-                            Keeping user needs at the center
-                            of our decisions.
-                        </p>
-
+                        <p>Keeping user needs at the center of our decisions.</p>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- OUR TOOLS -->
-
-        <section class="section tools-section">
-
+        <!-- SERVICES -->
+        <section class="section tools-section" id="our-services">
             <div class="container">
-
                 <div class="section-heading">
-
-                    <div class="section-tag">
-                        OUR SERVICES
-                    </div>
-
-                    <h2>What We Offer</h2>
-
+                    <div class="section-tag">OUR SERVICES</div>
+                    <h2>Our Services & Online Tools</h2>
                     <p>
-                        Practical digital utilities designed
-                        to simplify everyday tasks.
+                        Explore our online tools, calculators,
+                        digital utilities and other useful pages.
                     </p>
-
                 </div>
 
+                <div class="tools-grid" id="toolsGrid"></div>
 
-                <div class="tools-grid">
-
-                    <div class="tool-item">
-                        <span class="tool-icon">📅</span>
-                        <span>Age Calculator</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">💰</span>
-                        <span>EMI Calculator</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">📈</span>
-                        <span>SIP Calculator</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">🧾</span>
-                        <span>GST Calculator</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">🖼️</span>
-                        <span>Image Compressor</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">📐</span>
-                        <span>Photo Resizer</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">✍️</span>
-                        <span>Signature Maker</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">📄</span>
-                        <span>PDF Utilities</span>
-                    </div>
-
-                    <div class="tool-item">
-                        <span class="tool-icon">🔧</span>
-                        <span>Digital Utilities</span>
-                    </div>
-
+                <div class="show-more-wrapper">
+                    <button type="button" class="show-more-btn" id="showMoreBtn">
+                        Show More
+                    </button>
                 </div>
 
+                <p class="tools-count" id="toolsCount" aria-live="polite"></p>
             </div>
-
         </section>
 
-
-        <!-- TECHNOLOGY APPROACH -->
-
+        <!-- TECHNOLOGY -->
         <section class="section">
-
             <div class="container">
-
                 <div class="technology-card">
-
                     <h2>Built with Technology & Purpose</h2>
-
                     <p>
                         At Toolaxa, we focus on creating practical
                         digital experiences through modern web
@@ -1360,100 +1171,223 @@
                     </p>
 
                     <div class="tech-points">
-
                         <span>Responsive Design</span>
-
                         <span>Modern Web Technologies</span>
-
                         <span>User-Friendly Interface</span>
-
                         <span>Privacy-Conscious Approach</span>
-
                         <span>Continuous Improvement</span>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- CONTACT -->
-
         <section class="section">
-
             <div class="container">
-
                 <div class="contact-card">
-
                     <h2>Let's Connect</h2>
-
                     <p>
                         Have a question, suggestion or feedback?
                         We would love to hear from you.
                     </p>
-
-                    <a href="contact.html" class="contact-btn">
+                    <a href="/contact.html" class="contact-btn">
                         Contact Toolaxa →
                     </a>
-
                 </div>
-
             </div>
-
         </section>
 
     </main>
 
-
     <!-- FOOTER -->
-
     <footer class="footer">
-
         <div class="footer-inner">
-
             <div>
-
-                <div class="footer-brand">
-                    Tool<span>axa</span>
-                </div>
-
+                <div class="footer-brand">Tool<span>axa</span></div>
                 <p class="footer-description">
                     Smart Digital Solutions. Simple Everyday Tools.
                 </p>
-
             </div>
 
-
-            <nav class="footer-links"
-                 aria-label="Footer navigation">
-
-                <a href="index.html">Home</a>
-
-                <a href="about.html">About Us</a>
-
-                <a href="contact.html">Contact Us</a>
-
-                <a href="privacy-policy.html">Privacy Policy</a>
-
-                <a href="disclaimer.html">Disclaimer</a>
-
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="/">Home</a>
+                <a href="/about.html">About Us</a>
+                <a href="/contact.html">Contact Us</a>
+                <a href="/privacy-policy.html">Privacy Policy</a>
+                <a href="/disclaimer.html">Disclaimer</a>
             </nav>
-
         </div>
-
 
         <div class="copyright">
-
             © 2026 Toolaxa. All Rights Reserved.
             Powered by Mr. Rajan.
-
         </div>
-
     </footer>
 
+    <!-- SERVICES JAVASCRIPT -->
+    <script>
+        /*
+         * TOOLAXA SERVICES
+         * Recommended display sequence
+         * Total: 51 URLs
+         */
+
+        const toolaxaServices = [
+
+            // 1. MOST USEFUL & POPULAR TOOLS
+            { name: "Age Calculator", url: "/tools/age-calculator.html", icon: "📅" },
+            { name: "BMI Calculator", url: "/tools/bmi-calculator.html", icon: "⚖️" },
+            { name: "EMI Calculator", url: "/tools/emi-calculator.html", icon: "💰" },
+            { name: "SIP Calculator", url: "/tools/sip-calculator.html", icon: "📈" },
+            { name: "GST Calculator", url: "/tools/gst-calculator.html", icon: "🧾" },
+            { name: "QR Code Generator", url: "/tools/qr-code-generator.html", icon: "🔳" },
+            { name: "Image Compressor", url: "/tools/image-compressor.html", icon: "🗜️" },
+            { name: "Photo Resizer", url: "/tools/photo-resizer.html", icon: "📐" },
+            { name: "Background Remover", url: "/tools/background-remover.html", icon: "🖼️" },
+            { name: "Internet Speed Test", url: "/tools/internet-speed-test.html", icon: "🌐" },
+
+            // 2. IMAGE & PHOTO TOOLS
+            { name: "Passport Photo Maker", url: "/tools/passport-photo-maker.html", icon: "🪪" },
+            { name: "Signature Maker", url: "/tools/signature-maker.html", icon: "✍️" },
+            { name: "Image to PDF", url: "/tools/image-to-pdf.html", icon: "📑" },
+            { name: "Image to Text (OCR)", url: "/tools/image-to-text.html", icon: "🔎" },
+            { name: "Image to Emoji", url: "/tools/image-to-emoji.html", icon: "😀" },
+            { name: "Image to Icon", url: "/tools/image-to-icon.html", icon: "🎨" },
+            { name: "ID Card Maker", url: "/tools/id-card-maker.html", icon: "🪪" },
+
+            // 3. PDF UTILITIES
+            { name: "Compress PDF", url: "/tools/compress-pdf.html", icon: "📄" },
+            { name: "Merge PDF", url: "/tools/merge-pdf.html", icon: "📚" },
+            { name: "Split PDF", url: "/tools/split-pdf.html", icon: "✂️" },
+
+            // 4. CALCULATORS & CONVERTERS
+            { name: "Percentage & Marks Calculator", url: "/tools/percentage-marks-calculator.html", icon: "📊" },
+            { name: "GPA CGPA Calculator", url: "/tools/gpa-cgpa-calculator.html", icon: "🎓" },
+            { name: "Scientific Calculator", url: "/tools/scientific-calculator.html", icon: "🧮" },
+            { name: "Unit Converter", url: "/tools/unit-converter.html", icon: "📏" },
+            { name: "Temperature Converter", url: "/tools/temperature-converter.html", icon: "🌡️" },
+            { name: "Density Calculator", url: "/tools/density-calculator.html", icon: "🧪" },
+            { name: "Force Calculator", url: "/tools/force-calculator.html", icon: "🔩" },
+            { name: "Molar Mass Calculator", url: "/tools/molar-mass-calculator.html", icon: "⚗️" },
+            { name: "IP Calculator", url: "/tools/ip-calculator.html", icon: "🌍" },
+            { name: "Speed Distance Time Calculator", url: "/tools/speed-distance-time.html", icon: "🚗" },
+            { name: "Electricity Consumption Calculator", url: "/tools/electricity-consumption-calculator.html", icon: "⚡" },
+
+            // 5. CONSTRUCTION & ENGINEERING TOOLS
+            { name: "Home Construction Material Calculator", url: "/tools/home-construction-material-calculator.html", icon: "🏠" },
+            { name: "Masonry Materials Calculator", url: "/tools/masonry-materials-calculator.html", icon: "🧱" },
+            { name: "Plastering Calculator", url: "/tools/plastering-calculator.html", icon: "🧱" },
+            { name: "Structural Materials Calculator", url: "/tools/structural-materials-calculator.html", icon: "🏗️" },
+            { name: "3D Home Designer", url: "/tools/house-designer.html", icon: "🏡" },
+
+            // 6. BUSINESS & PRODUCTIVITY TOOLS
+            { name: "Invoice Generator", url: "/tools/invoice-generator.html", icon: "🧾" },
+            { name: "Quotation Generator", url: "/tools/quotation-generator.html", icon: "📝" },
+            { name: "Text to Voice", url: "/tools/text-to-voice.html", icon: "🔊" },
+            { name: "Text to Icon", url: "/tools/text-to-icon.html", icon: "🔤" },
+            { name: "KMZ Device Location", url: "/tools/kmz-device-location.html", icon: "📍" },
+            { name: "English Fluency Academy", url: "/tools/english-fluency.html", icon: "🗣️" },
+
+            // 7. PROFESSIONAL ATMS / TMS SOLUTIONS
+            { name: "ATMS ERP Professional", url: "/tools/atms-erp-professional.html", icon: "🖥️" },
+            { name: "ATMS Project Management", url: "/atms-project-management.html", icon: "📊" },
+            { name: "ATMS & TMS Maintenance ERP", url: "/atms-tms.html", icon: "🛣️" },
+            { name: "Photo Report Maker", url: "/photo-report-maker.html", icon: "📸" },
+
+            // 8. WEBSITE INFORMATION
+            { name: "About Toolaxa", url: "/about.html", icon: "ℹ️" },
+            { name: "Contact Us", url: "/contact.html", icon: "📩" },
+            { name: "Privacy Policy", url: "/privacy-policy.html", icon: "🔒" },
+            { name: "Disclaimer", url: "/disclaimer.html", icon: "📋" },
+            { name: "Toolaxa Home", url: "/", icon: "🏠" }
+
+        ];
+
+        const toolsGrid = document.getElementById("toolsGrid");
+        const showMoreBtn = document.getElementById("showMoreBtn");
+        const toolsCount = document.getElementById("toolsCount");
+
+        let showAllTools = false;
+
+        // Mobile: 9 cards | Desktop and tablet: 15 cards
+        function getInitialCount() {
+            if (window.matchMedia("(max-width: 520px)").matches) {
+                return 9;
+            }
+            return 15;
+        }
+
+        function renderToolCards() {
+            const initialCount = getInitialCount();
+
+            const visibleCount = showAllTools
+                ? toolaxaServices.length
+                : initialCount;
+
+            const visibleServices = toolaxaServices.slice(0, visibleCount);
+
+            toolsGrid.innerHTML = visibleServices.map((service, index) => {
+                const serialNumber = String(index + 1).padStart(2, "0");
+
+                return `
+                    <a class="tool-item"
+                       href="${service.url}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="${serialNumber}. Open ${service.name} in a new tab">
+
+                        <span class="tool-number">${serialNumber}</span>
+
+                        <span class="tool-icon" aria-hidden="true">
+                            ${service.icon}
+                        </span>
+
+                        <span class="tool-name">
+                            ${service.name}
+                        </span>
+
+                        <span class="tool-arrow" aria-hidden="true">↗</span>
+                    </a>
+                `;
+            }).join("");
+
+            if (visibleCount >= toolaxaServices.length) {
+                showMoreBtn.style.display = "none";
+            } else {
+                showMoreBtn.style.display = "inline-block";
+            }
+
+            toolsCount.textContent =
+                `Showing ${visibleCount} of ${toolaxaServices.length} pages and tools`;
+        }
+
+        // Show all remaining cards
+        showMoreBtn.addEventListener("click", function () {
+            showAllTools = true;
+            renderToolCards();
+        });
+
+        // Update initial card count when switching between mobile and desktop
+        let previousMobileState =
+            window.matchMedia("(max-width: 520px)").matches;
+
+        window.addEventListener("resize", function () {
+            const currentMobileState =
+                window.matchMedia("(max-width: 520px)").matches;
+
+            if (currentMobileState !== previousMobileState) {
+                previousMobileState = currentMobileState;
+
+                if (!showAllTools) {
+                    renderToolCards();
+                }
+            }
+        });
+
+        // Initial render
+        renderToolCards();
+
+    </script>
 
 </body>
 </html>
