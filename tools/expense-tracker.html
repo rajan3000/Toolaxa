@@ -1,0 +1,1322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1764df">
+
+<!-- ================= SEO META TAGS ================= -->
+<title>Free Expense Tracker Online - Daily Expenses & Budget | Toolaxa</title>
+<meta name="description" content="Track daily expenses, income, monthly budgets and savings for free. Manage personal finances, categorize spending and export expense reports with Toolaxa Expense Tracker.">
+<meta name="keywords" content="free expense tracker, daily expense tracker, personal expense manager, monthly budget tracker, income expense tracker, money management tool, expense calculator, budget planner">
+<meta name="author" content="Toolaxa">
+<meta name="application-name" content="Toolaxa">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="content-language" content="en">
+
+<link rel="canonical" href="https://toolaxa.com/tools/expense-tracker.html">
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="apple-touch-icon" href="../assets/images/favicon.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Toolaxa">
+<meta property="og:title" content="Free Expense Tracker Online - Toolaxa">
+<meta property="og:description" content="Manage your income, daily expenses, monthly budgets and spending habits with this free expense tracker.">
+<meta property="og:url" content="https://toolaxa.com/tools/expense-tracker.html">
+<meta property="og:image" content="https://toolaxa.com/assets/images/favicon.png">
+<meta property="og:image:alt" content="Toolaxa Expense Tracker">
+<meta property="og:image:type" content="image/png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Expense Tracker Online | Toolaxa">
+<meta name="twitter:description" content="Track daily expenses, income and monthly budgets with Toolaxa.">
+<meta name="twitter:image" content="https://toolaxa.com/assets/images/favicon.png">
+
+<!-- Performance -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="//www.googletagmanager.com">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-05KPNRM3X5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-05KPNRM3X5');
+</script>
+
+<!-- Structured Data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Toolaxa Free Expense Tracker",
+  "url": "https://toolaxa.com/tools/expense-tracker.html",
+  "description": "A free browser-based expense tracker to manage daily spending, income, budgets and monthly financial summaries.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+  "browserRequirements": "Requires a modern browser with JavaScript and local storage enabled.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Toolaxa",
+    "url": "https://toolaxa.com/"
+  }
+}
+</script>
+
+<!-- Structured Data: Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://toolaxa.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://toolaxa.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Expense Tracker",
+      "item": "https://toolaxa.com/tools/expense-tracker.html"
+    }
+  ]
+}
+</script>
+
+<!-- Structured Data: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Toolaxa Expense Tracker free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Toolaxa Expense Tracker is free to use for recording income, expenses, managing budgets and reviewing transactions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my expense records uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transactions are stored locally in your browser using local storage. They are not uploaded to the Toolaxa server by this tracker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export my expenses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can export transactions as CSV for spreadsheet use and create JSON backups to restore your records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track income as well as expenses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can add income and expense transactions, categorize them and view a monthly balance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Expense Tracker work on mobile phones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The page is designed to work on mobile phones, tablets, laptops and desktop computers using a modern browser."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+ --primary:#1764df;
+ --primary-dark:#104bb4;
+ --bg:#f4f7fc;
+ --card:#ffffff;
+ --text:#202a3a;
+ --muted:#6c788a;
+ --border:#e4eaf2;
+ --green:#15966b;
+ --red:#e44e59;
+ --orange:#f3a526;
+ --shadow:0 5px 24px rgba(20,45,90,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .2s,color .2s;
+}
+body.dark{
+ --bg:#111827;
+ --card:#1e293b;
+ --text:#e8edf5;
+ --muted:#a3afc1;
+ --border:#344155;
+ --shadow:0 5px 24px rgba(0,0,0,.18);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+.container{max-width:1200px;margin:auto;padding:20px}
+.topbar{
+ background:var(--card);
+ border-bottom:1px solid var(--border);
+ padding:14px 20px;
+}
+.topbar-inner{
+ max-width:1200px;margin:auto;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.brand{font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+.brand span{color:var(--text)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{
+ background:var(--bg);border:1px solid var(--border);
+ color:var(--text);border-radius:10px;padding:9px 12px;
+}
+.page-title{margin:12px 0 5px;font-size:28px}
+.subtitle{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.6}
+.seo-breadcrumb{
+ display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ margin:5px 0 16px;font-size:13px;color:var(--muted);
+}
+.seo-breadcrumb a{color:var(--primary);text-decoration:none}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:16px;padding:18px;box-shadow:var(--shadow);
+}
+.stats-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;
+}
+.stat-label{font-size:13px;color:var(--muted);line-height:1.5}
+.stat-value{font-size:25px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}
+.stat-icon{font-size:23px;margin-bottom:8px}
+.stat-card{min-height:120px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.blue{color:var(--primary)}
+.orange{color:var(--orange)}
+.main-grid{
+ display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);
+ gap:18px;align-items:start;
+}
+.section-title{
+ font-size:17px;font-weight:750;margin:0 0 15px;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.form-group{margin-bottom:13px}
+.form-group label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea,
+.filter-control{
+ width:100%;padding:11px 12px;border:1px solid var(--border);
+ background:var(--bg);color:var(--text);border-radius:10px;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.filter-control:focus{
+ border-color:var(--primary);box-shadow:0 0 0 2px rgba(23,100,223,.12);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{
+ border:none;border-radius:10px;padding:11px 15px;
+ font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);color:var(--text)}
+.btn-danger{background:#fff0f1;color:#cb3544}
+.btn-small{padding:7px 10px;font-size:12px}
+.full{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.budget-wrap{margin-top:18px}
+.budget-line{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.progress{height:10px;background:var(--border);border-radius:99px;overflow:hidden;margin:9px 0}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:.3s}
+.progress-fill.warning{background:var(--orange)}
+.progress-fill.danger{background:var(--red)}
+.budget-message{font-size:12px;color:var(--muted);line-height:1.6}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.category-list{display:flex;flex-direction:column;gap:13px}
+.cat-row{display:grid;grid-template-columns:100px 1fr 85px;align-items:center;gap:8px;font-size:13px}
+.cat-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-bar{height:9px;background:var(--border);border-radius:20px;overflow:hidden}
+.cat-fill{height:100%;border-radius:20px;background:var(--primary)}
+.cat-amount{text-align:right;font-weight:700}
+.filters{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:9px;margin-bottom:14px}
+.search-wrap{position:relative}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+th{font-size:12px;color:var(--muted);font-weight:700}
+td{vertical-align:middle}
+.type-pill{font-size:11px;border-radius:20px;padding:4px 8px;font-weight:700}
+.pill-expense{background:#fff0f1;color:#cf3c4a}
+.pill-income{background:#e9f8f2;color:#16885f}
+body.dark .pill-expense{background:#452b35;color:#ff9ba4}
+body.dark .pill-income{background:#183b34;color:#7ee2b7}
+.actions-cell{white-space:nowrap}
+.actions-cell button{margin-right:3px}
+.empty-state{text-align:center;padding:35px 10px;color:var(--muted)}
+.month-label{font-size:13px;color:var(--muted)}
+.small-note{font-size:12px;color:var(--muted);line-height:1.7}
+footer{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
+footer a{color:var(--primary);text-decoration:none}
+.modal-overlay{
+ display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);
+ z-index:999;align-items:center;justify-content:center;padding:15px;
+}
+.modal-overlay.show{display:flex}
+.modal{
+ background:var(--card);border:1px solid var(--border);color:var(--text);
+ width:100%;max-width:460px;border-radius:18px;padding:20px;
+ max-height:90vh;overflow:auto;
+}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#172437;color:#fff;padding:12px 18px;border-radius:12px;
+ z-index:2000;display:none;font-size:14px;box-shadow:0 5px 20px #0002;
+ max-width:90%;text-align:center;
+}
+.toast.show{display:block}
+.hidden{display:none!important}
+.seo-content h2{margin:20px 0 12px;font-size:21px;line-height:1.4}
+.seo-content h3{margin:18px 0 8px;font-size:17px;line-height:1.4}
+.seo-content p{color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 12px}
+.seo-faq h3{font-size:15px;margin-top:17px}
+@media(max-width:900px){
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .main-grid{grid-template-columns:1fr}
+ .analytics-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .container{padding:13px}
+ .topbar{padding:12px}
+ .brand{font-size:20px}
+ .page-title{font-size:24px}
+ .card{padding:15px;border-radius:14px}
+ .stat-value{font-size:21px}
+ .filters{grid-template-columns:1fr 1fr}
+ .filters .search-wrap{grid-column:1/-1}
+ .btn-row .btn{flex:1}
+ .cat-row{grid-template-columns:80px 1fr 78px}
+}
+@media print{
+ body{background:#fff;color:#000}
+ .topbar,.main-grid,.filters,.btn-row,.actions-cell,footer,
+ .budget-wrap,.modal-overlay,.seo-content,.related-tools{display:none!important}
+ .container{max-width:none;padding:0}
+ .card{box-shadow:none;border:0}
+ #transactionCard{display:block!important}
+ #transactionCard table{min-width:0}
+ #transactionCard th,#transactionCard td{font-size:10px;padding:6px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html" aria-label="Toolaxa Home">Toolaxa</a>
+  <div class="top-actions">
+   <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+   <button class="icon-btn" id="backupBtn" title="Backup data" aria-label="Backup data">💾</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <!-- Breadcrumb -->
+ <nav aria-label="Breadcrumb" class="seo-breadcrumb">
+  <a href="../index.html">Home</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Online Tools</a>
+  <span aria-hidden="true">›</span>
+  <span aria-current="page">Expense Tracker</span>
+ </nav>
+
+ <h1 class="page-title">💰 Expense Tracker</h1>
+ <p class="subtitle">Track your money, manage your budget and understand your spending.</p>
+
+ <!-- DASHBOARD -->
+ <section class="stats-grid" aria-label="Financial dashboard">
+  <div class="card stat-card">
+   <div class="stat-icon">💳</div>
+   <div class="stat-label">Total Expenses (This Month)</div>
+   <div class="stat-value red" id="monthExpense">₹0</div>
+  </div>
+  <div class="card stat-card">
+   <div class="stat-icon">💵</div>
+   <div class="stat-label">Income (This Month)</div>
+   <div class="stat-value green" id="monthIncome">₹0</div>
+  </div>
+  <div class="card stat-card">
+   <div class="stat-icon">📊</div>
+   <div class="stat-label">Balance (This Month)</div>
+   <div class="stat-value blue" id="monthBalance">₹0</div>
+  </div>
+  <div class="card stat-card">
+   <div class="stat-icon">📅</div>
+   <div class="stat-label">Today's Expenses</div>
+   <div class="stat-value orange" id="todayExpense">₹0</div>
+  </div>
+ </section>
+
+ <!-- ADD TRANSACTION + BREAKDOWN -->
+ <section class="main-grid">
+
+  <div class="card">
+   <h2 class="section-title" id="formTitle">➕ Add Transaction</h2>
+
+   <form id="expenseForm">
+    <input type="hidden" id="editId">
+
+    <div class="form-group">
+     <label for="type">Transaction Type</label>
+     <select id="type" required>
+      <option value="expense">Expense</option>
+      <option value="income">Income</option>
+     </select>
+    </div>
+
+    <div class="form-group">
+     <label for="amount">Amount (₹)</label>
+     <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+    </div>
+
+    <div class="form-group">
+     <label for="category">Category</label>
+     <select id="category" required></select>
+    </div>
+
+    <div class="form-group">
+     <label for="description">Description</label>
+     <input type="text" id="description" maxlength="100" placeholder="e.g. Grocery, electricity bill">
+    </div>
+
+    <div class="form-row">
+     <div class="form-group">
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+     </div>
+     <div class="form-group">
+      <label for="payment">Payment Method</label>
+      <select id="payment">
+       <option>UPI</option>
+       <option>Cash</option>
+       <option>Credit Card</option>
+       <option>Debit Card</option>
+       <option>Net Banking</option>
+       <option>Wallet</option>
+       <option>Other</option>
+      </select>
+     </div>
+    </div>
+
+    <button class="btn btn-primary full" type="submit" id="submitBtn">➕ Add Transaction</button>
+    <button class="btn btn-secondary full hidden" type="button" id="cancelEdit" style="margin-top:8px">Cancel Editing</button>
+   </form>
+
+   <!-- MONTHLY BUDGET -->
+   <div class="budget-wrap">
+    <h3 class="section-title">🎯 Monthly Budget</h3>
+    <div class="form-group">
+     <label for="budgetInput">Set Monthly Expense Limit (₹)</label>
+     <div class="form-row">
+      <input type="number" id="budgetInput" min="0" step="0.01" placeholder="Enter budget amount">
+      <button class="btn btn-primary" type="button" id="saveBudget">Save</button>
+     </div>
+    </div>
+    <div class="budget-line">
+     <span id="budgetSpent">Spent: ₹0</span>
+     <span id="budgetTotal">Budget: ₹0</span>
+    </div>
+    <div class="progress" aria-label="Monthly budget progress">
+     <div class="progress-fill" id="budgetBar"></div>
+    </div>
+    <div class="budget-message" id="budgetMessage">Set a budget to start monitoring your spending.</div>
+   </div>
+  </div>
+
+  <!-- EXPENSE BREAKDOWN -->
+  <div class="card">
+   <h2 class="section-title">📈 Expense Breakdown</h2>
+   <div class="month-label" id="breakdownMonth"></div>
+   <div class="category-list" id="categoryBreakdown" style="margin-top:16px"></div>
+   <div class="empty-state hidden" id="categoryEmpty">No expenses for this month yet.</div>
+  </div>
+ </section>
+
+ <!-- REPORTS -->
+ <section class="analytics-grid">
+  <div class="card">
+   <h2 class="section-title">📅 Monthly Summary</h2>
+   <div class="form-group">
+    <label for="reportMonth">Select Month</label>
+    <input type="month" id="reportMonth" class="filter-control">
+   </div>
+   <div class="stats-grid" style="grid-template-columns:1fr 1fr;margin:0">
+    <div>
+     <div class="stat-label">Income</div>
+     <div class="stat-value green" id="reportIncome">₹0</div>
+    </div>
+    <div>
+     <div class="stat-label">Expenses</div>
+     <div class="stat-value red" id="reportExpense">₹0</div>
+    </div>
+    <div>
+     <div class="stat-label">Net Balance</div>
+     <div class="stat-value blue" id="reportBalance">₹0</div>
+    </div>
+    <div>
+     <div class="stat-label">Transactions</div>
+     <div class="stat-value" id="reportCount">0</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2 class="section-title">🛠️ Data & Reports</h2>
+   <div class="btn-row">
+    <button class="btn btn-secondary" id="csvBtn" type="button">📥 Export CSV</button>
+    <button class="btn btn-secondary" id="jsonBtn" type="button">💾 Backup JSON</button>
+    <button class="btn btn-secondary" id="importBtn" type="button">📤 Restore Backup</button>
+    <button class="btn btn-secondary" id="printBtn" type="button">🖨️ Print</button>
+    <button class="btn btn-danger" id="clearBtn" type="button">🗑️ Clear All</button>
+   </div>
+   <p class="small-note" style="margin-top:12px">
+    Your transactions are saved locally in this browser. Export a backup regularly to avoid data loss.
+   </p>
+   <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </div>
+ </section>
+
+ <!-- TRANSACTION LIST -->
+ <section class="card" id="transactionCard" style="margin-top:18px">
+  <h2 class="section-title">
+   📋 Transactions
+   <span id="transactionCount" class="month-label">0 records</span>
+  </h2>
+
+  <div class="filters">
+   <div class="search-wrap">
+    <input class="filter-control" type="search" id="searchInput" placeholder="🔎 Search transactions..." aria-label="Search transactions">
+   </div>
+   <select class="filter-control" id="filterType" aria-label="Filter transaction type">
+    <option value="">All Types</option>
+    <option value="expense">Expenses</option>
+    <option value="income">Income</option>
+   </select>
+   <select class="filter-control" id="filterCategory" aria-label="Filter category">
+    <option value="">All Categories</option>
+   </select>
+   <input class="filter-control" type="month" id="filterMonth" aria-label="Filter month">
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Date</th>
+      <th>Type</th>
+      <th>Category</th>
+      <th>Description</th>
+      <th>Payment</th>
+      <th>Amount</th>
+      <th class="actions-cell">Actions</th>
+     </tr>
+    </thead>
+    <tbody id="transactionBody"></tbody>
+   </table>
+   <div class="empty-state hidden" id="transactionEmpty">No transactions found. Add your first transaction above.</div>
+  </div>
+ </section>
+
+ <!-- TIPS -->
+ <section class="card" style="margin-top:18px">
+  <h2 class="section-title">💡 Expense Tracker Tips</h2>
+  <ul class="small-note">
+   <li>Record expenses daily to understand where your money goes.</li>
+   <li>Set a monthly budget and review spending regularly.</li>
+   <li>Use categories to identify areas where you can save.</li>
+   <li>Track income and expenses to monitor your monthly balance.</li>
+   <li>Download CSV reports to review your finances in a spreadsheet.</li>
+  </ul>
+ </section>
+
+ <!-- SEO CONTENT -->
+ <section class="card seo-content" style="margin-top:18px">
+  <h2>Free Online Expense Tracker for Daily Money Management</h2>
+  <p>
+   Toolaxa Expense Tracker helps you organize your personal finances by recording
+   everyday spending, income and monthly budgets in one place. Whether you are
+   managing household expenses, tracking shopping costs, monitoring bills or
+   reviewing your monthly savings, this free expense management tool makes
+   financial tracking simple.
+  </p>
+
+  <h3>Manage Income and Expenses Easily</h3>
+  <p>
+   Add transactions with an amount, date, category, payment method and description.
+   Track salary, groceries, fuel, travel, rent, bills, shopping and other daily
+   transactions. Review your income and expenses to understand your monthly
+   financial position.
+  </p>
+
+  <h3>Set a Monthly Budget</h3>
+  <p>
+   Set your monthly spending limit and monitor your expenses against your budget.
+   The budget progress indicator helps you identify when spending is approaching
+   your limit or exceeding your planned monthly amount.
+  </p>
+
+  <h3>Expense Reports and Data Backup</h3>
+  <p>
+   Review your monthly financial summary, filter transactions by month, category
+   or type, search your records and download CSV reports for spreadsheets.
+   You can also export and restore a JSON backup of your saved transactions.
+  </p>
+
+  <h3>Private Browser-Based Expense Management</h3>
+  <p>
+   Your expense records are stored locally in your browser. Toolaxa does not
+   upload your transaction records to its server through this tool. Since browser
+   data may be deleted or unavailable on another device, download a backup
+   regularly to protect your records.
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="seo-faq">
+   <h3>1. Is this expense tracker free?</h3>
+   <p>Yes, the Toolaxa Expense Tracker is free to use for tracking daily spending, income, budgets and transactions.</p>
+
+   <h3>2. Can I use it to track my household expenses?</h3>
+   <p>Yes. You can record grocery bills, rent, utilities, fuel, shopping, travel, medical costs and other household expenses.</p>
+
+   <h3>3. Where is my expense data saved?</h3>
+   <p>Your transactions are saved in your current browser using local storage. They are not automatically synchronized between devices or browsers.</p>
+
+   <h3>4. Can I download my expense report?</h3>
+   <p>Yes. Use Export CSV to download your transactions in spreadsheet-compatible format. JSON Backup can be used to restore your saved data later.</p>
+
+   <h3>5. Can I use this tool on my mobile phone?</h3>
+   <p>Yes. The expense tracker supports responsive mobile, tablet and desktop layouts.</p>
+
+   <h3>6. Does the tracker require an account?</h3>
+   <p>No account or sign-in is required. You can use the tool directly in your browser.</p>
+  </div>
+ </section>
+
+ <!-- RELATED TOOLS -->
+ <section class="card related-tools" style="margin-top:18px">
+  <h2 class="section-title">Explore More Free Toolaxa Tools</h2>
+  <p>Explore more useful free tools to simplify your daily work.</p>
+  <ul>
+   <li><a href="electricity-consumption-calculator.html">Electricity Consumption Calculator</a></li>
+   <li><a href="../index.html">Explore all free online tools</a></li>
+  </ul>
+ </section>
+
+</main>
+
+<footer>
+ <div>© 2026 <a href="../index.html">Toolaxa</a>. All Rights Reserved. | Powered by Mr. Rajan.</div>
+ <div style="margin-top:8px">
+  <a href="../privacy-policy.html">Privacy Policy</a> ·
+  <a href="../contact.html">Contact</a>
+ </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <h3 id="modalTitle">Confirm Action</h3>
+  <p id="modalMessage"></p>
+  <div class="btn-row">
+   <button class="btn btn-secondary" id="modalCancel" type="button">Cancel</button>
+   <button class="btn btn-danger" id="modalConfirm" type="button">Confirm</button>
+  </div>
+ </div>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+(() => {
+"use strict";
+
+/* ---------- STORAGE KEYS ---------- */
+const STORAGE_KEY = "toolaxa_expense_tracker_v1";
+const BUDGET_KEY = "toolaxa_expense_budget_v1";
+const THEME_KEY = "toolaxa_expense_theme_v1";
+
+/* ---------- CATEGORIES ---------- */
+const expenseCategories = [
+ "Food & Dining","Groceries","Transport","Fuel","Shopping",
+ "Bills & Utilities","Rent","Healthcare","Education","Entertainment",
+ "Travel","Personal Care","Home","EMI & Loan","Other"
+];
+
+const incomeCategories = [
+ "Salary","Business","Freelance","Investment","Rental Income","Gift","Other Income"
+];
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+
+let transactions = [];
+let budget = 0;
+let editId = null;
+let modalCallback = null;
+
+function localDateString(date = new Date()){
+ const year = date.getFullYear();
+ const month = String(date.getMonth()+1).padStart(2,"0");
+ const day = String(date.getDate()).padStart(2,"0");
+ return `${year}-${month}-${day}`;
+}
+
+function currentMonth(){
+ return localDateString().slice(0,7);
+}
+
+function uid(){
+ return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function money(value){
+ return "₹" + Number(value||0).toLocaleString("en-IN",{
+  minimumFractionDigits:0,
+  maximumFractionDigits:2
+ });
+}
+
+function safeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+/* ---------- LOAD & SAVE ---------- */
+function load(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  transactions=raw?JSON.parse(raw):[];
+  if(!Array.isArray(transactions))transactions=[];
+ }catch(error){
+  transactions=[];
+ }
+
+ budget=Number(localStorage.getItem(BUDGET_KEY)||0);
+
+ if(localStorage.getItem(THEME_KEY)==="dark"){
+  document.body.classList.add("dark");
+ }
+}
+
+function save(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));
+ }catch(error){
+  toast("Storage error. Please export your backup and check browser storage.");
+ }
+}
+
+/* ---------- TOAST ---------- */
+function toast(message){
+ const element=$("toast");
+ element.textContent=message;
+ element.classList.add("show");
+
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>{
+  element.classList.remove("show");
+ },2600);
+}
+
+/* ---------- CATEGORY SELECT ---------- */
+function setCategoryOptions(type,selected=""){
+ const categories=type==="income"?incomeCategories:expenseCategories;
+
+ $("category").innerHTML=categories.map(category=>
+  `<option value="${safeText(category)}" ${category===selected?"selected":""}>${safeText(category)}</option>`
+ ).join("");
+}
+
+function setCategoryFilter(){
+ const categories=[...new Set(
+  transactions.map(t=>t.category).filter(Boolean)
+ )].sort();
+
+ const current=$("filterCategory").value;
+
+ $("filterCategory").innerHTML=
+  '<option value="">All Categories</option>'+
+  categories.map(category=>
+   `<option value="${safeText(category)}">${safeText(category)}</option>`
+  ).join("");
+
+ if(categories.includes(current)){
+  $("filterCategory").value=current;
+ }
+}
+
+/* ---------- TOTALS ---------- */
+function monthTransactions(month){
+ return transactions.filter(t=>(t.date||"").startsWith(month));
+}
+
+function totals(list){
+ return list.reduce((result,t)=>{
+  const amount=Number(t.amount)||0;
+
+  if(t.type==="income"){
+   result.income+=amount;
+  }else{
+   result.expense+=amount;
+  }
+
+  return result;
+ },{income:0,expense:0});
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard(){
+ const month=currentMonth();
+ const list=monthTransactions(month);
+ const total=totals(list);
+
+ const todayExpense=transactions
+  .filter(t=>t.type==="expense"&&t.date===localDateString())
+  .reduce((sum,t)=>sum+Number(t.amount||0),0);
+
+ $("monthExpense").textContent=money(total.expense);
+ $("monthIncome").textContent=money(total.income);
+ $("monthBalance").textContent=money(total.income-total.expense);
+ $("monthBalance").className="stat-value "+(total.income-total.expense>=0?"blue":"red");
+ $("todayExpense").textContent=money(todayExpense);
+
+ renderBudget(total.expense);
+ renderBreakdown(list);
+ renderMonthlyReport();
+}
+
+/* ---------- BUDGET ---------- */
+function renderBudget(spent){
+ $("budgetInput").value=budget||"";
+ $("budgetSpent").textContent="Spent: "+money(spent);
+ $("budgetTotal").textContent="Budget: "+money(budget);
+
+ const bar=$("budgetBar");
+ const message=$("budgetMessage");
+
+ if(budget<=0){
+  bar.style.width="0%";
+  bar.className="progress-fill";
+  message.textContent="Set a budget to start monitoring your spending.";
+  return;
+ }
+
+ const percent=spent/budget*100;
+
+ bar.style.width=Math.min(percent,100)+"%";
+ bar.className="progress-fill"+(percent>=100?" danger":percent>=80?" warning":"");
+
+ if(percent>100){
+  message.textContent="Budget exceeded by "+money(spent-budget)+".";
+ }else if(percent===100){
+  message.textContent="You have reached your monthly budget.";
+ }else{
+  message.textContent=money(budget-spent)+" remaining ("+(100-percent).toFixed(1)+"%).";
+ }
+}
+
+function saveBudget(){
+ const input=Number($("budgetInput").value);
+
+ if(!Number.isFinite(input)||input<0){
+  toast("Please enter a valid budget.");
+  return;
+ }
+
+ budget=input;
+ localStorage.setItem(BUDGET_KEY,String(budget));
+ renderDashboard();
+ toast("Monthly budget saved.");
+}
+
+/* ---------- CATEGORY BREAKDOWN ---------- */
+function renderBreakdown(list){
+ const expenses=list.filter(t=>t.type==="expense");
+ const sums={};
+
+ expenses.forEach(t=>{
+  sums[t.category]=(sums[t.category]||0)+Number(t.amount||0);
+ });
+
+ const sorted=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+ const total=expenses.reduce((sum,t)=>sum+Number(t.amount||0),0);
+
+ const now=new Date();
+ $("breakdownMonth").textContent=now.toLocaleString("en-IN",{
+  month:"long",year:"numeric"
+ });
+
+ $("categoryBreakdown").innerHTML=sorted.map(([name,amount])=>{
+  const percent=total?amount/total*100:0;
+
+  return `<div class="cat-row">
+   <div class="cat-name" title="${safeText(name)}">${safeText(name)}</div>
+   <div class="cat-bar">
+    <div class="cat-fill" style="width:${percent.toFixed(2)}%"></div>
+   </div>
+   <div class="cat-amount">${money(amount)}</div>
+  </div>`;
+ }).join("");
+
+ $("categoryEmpty").classList.toggle("hidden",sorted.length>0);
+}
+
+/* ---------- MONTHLY REPORT ---------- */
+function renderMonthlyReport(){
+ const month=$("reportMonth").value||currentMonth();
+ const list=monthTransactions(month);
+ const result=totals(list);
+ const balance=result.income-result.expense;
+
+ $("reportIncome").textContent=money(result.income);
+ $("reportExpense").textContent=money(result.expense);
+ $("reportBalance").textContent=money(balance);
+ $("reportBalance").className="stat-value "+(balance>=0?"blue":"red");
+ $("reportCount").textContent=list.length;
+}
+
+/* ---------- TRANSACTION LIST ---------- */
+function renderTransactions(){
+ setCategoryFilter();
+
+ const search=$("searchInput").value.trim().toLowerCase();
+ const type=$("filterType").value;
+ const category=$("filterCategory").value;
+ const month=$("filterMonth").value;
+
+ let list=transactions.filter(t=>{
+  if(type&&t.type!==type)return false;
+  if(category&&t.category!==category)return false;
+  if(month&&!(t.date||"").startsWith(month))return false;
+
+  const haystack=[
+   t.description,t.category,t.payment,t.type,t.date
+  ].join(" ").toLowerCase();
+
+  return !search||haystack.includes(search);
+ });
+
+ list.sort((a,b)=>
+  (b.date||"").localeCompare(a.date||"")||
+  (b.createdAt||0)-(a.createdAt||0)
+ );
+
+ $("transactionCount").textContent=list.length+" records";
+
+ $("transactionBody").innerHTML=list.map(t=>`
+  <tr>
+   <td>${safeText(t.date||"")}</td>
+   <td>
+    <span class="type-pill ${t.type==="income"?"pill-income":"pill-expense"}">
+     ${t.type==="income"?"Income":"Expense"}
+    </span>
+   </td>
+   <td>${safeText(t.category||"")}</td>
+   <td>${safeText(t.description||"-")}</td>
+   <td>${safeText(t.payment||"-")}</td>
+   <td class="${t.type==="income"?"green":"red"}">
+    <strong>${t.type==="income"?"+":"-"}${money(t.amount)}</strong>
+   </td>
+   <td class="actions-cell">
+    <button class="btn btn-secondary btn-small" type="button" onclick="ExpenseTracker.edit('${safeText(t.id)}')" aria-label="Edit transaction">✏️</button>
+    <button class="btn btn-danger btn-small" type="button" onclick="ExpenseTracker.remove('${safeText(t.id)}')" aria-label="Delete transaction">🗑️</button>
+   </td>
+  </tr>
+ `).join("");
+
+ $("transactionEmpty").classList.toggle("hidden",list.length>0);
+}
+
+/* ---------- RENDER ---------- */
+function renderAll(){
+ renderDashboard();
+ renderTransactions();
+}
+
+/* ---------- FORM ---------- */
+function resetForm(){
+ $("expenseForm").reset();
+ $("date").value=localDateString();
+ $("type").value="expense";
+ setCategoryOptions("expense");
+
+ editId=null;
+
+ $("formTitle").textContent="➕ Add Transaction";
+ $("submitBtn").textContent="➕ Add Transaction";
+ $("cancelEdit").classList.add("hidden");
+}
+
+function addOrUpdate(event){
+ event.preventDefault();
+
+ const amount=Number($("amount").value);
+
+ if(!Number.isFinite(amount)||amount<=0){
+  toast("Please enter a valid amount.");
+  return;
+ }
+
+ const dateValue=$("date").value;
+ if(!dateValue){
+  toast("Please select a transaction date.");
+  return;
+ }
+
+ const data={
+  type:$("type").value,
+  amount,
+  category:$("category").value,
+  description:$("description").value.trim(),
+  date:dateValue,
+  payment:$("payment").value
+ };
+
+ if(editId){
+  const index=transactions.findIndex(t=>t.id===editId);
+
+  if(index>-1){
+   transactions[index]={...transactions[index],...data};
+  }
+
+  toast("Transaction updated successfully.");
+ }else{
+  transactions.push({
+   id:uid(),
+   createdAt:Date.now(),
+   ...data
+  });
+
+  toast("Transaction added successfully.");
+ }
+
+ save();
+ resetForm();
+ renderAll();
+}
+
+/* ---------- EDIT ---------- */
+function editTransaction(id){
+ const transaction=transactions.find(t=>t.id===id);
+ if(!transaction)return;
+
+ editId=id;
+
+ $("type").value=transaction.type;
+ setCategoryOptions(transaction.type,transaction.category);
+
+ $("amount").value=transaction.amount;
+ $("description").value=transaction.description||"";
+ $("date").value=transaction.date||localDateString();
+ $("payment").value=transaction.payment||"UPI";
+
+ $("formTitle").textContent="✏️ Edit Transaction";
+ $("submitBtn").textContent="💾 Update Transaction";
+ $("cancelEdit").classList.remove("hidden");
+
+ $("expenseForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- CONFIRM MODAL ---------- */
+function confirmAction(message,callback,title="Confirm Action"){
+ $("modalTitle").textContent=title;
+ $("modalMessage").textContent=message;
+ modalCallback=callback;
+ $("confirmModal").classList.add("show");
+ $("modalConfirm").focus();
+}
+
+function closeModal(){
+ $("confirmModal").classList.remove("show");
+ modalCallback=null;
+}
+
+/* ---------- DELETE ---------- */
+function deleteTransaction(id){
+ confirmAction(
+  "Are you sure you want to delete this transaction?",
+  ()=>{
+   transactions=transactions.filter(t=>t.id!==id);
+   save();
+   renderAll();
+   toast("Transaction deleted.");
+  },
+  "Delete Transaction"
+ );
+}
+
+function clearAll(){
+ confirmAction(
+  "This will permanently delete all transactions from this browser. Export a backup first. Continue?",
+  ()=>{
+   transactions=[];
+   save();
+   renderAll();
+   resetForm();
+   toast("All transactions cleared.");
+  },
+  "Clear All Data"
+ );
+}
+
+/* ---------- FILE DOWNLOAD ---------- */
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const anchor=document.createElement("a");
+
+ anchor.href=url;
+ anchor.download=filename;
+ document.body.appendChild(anchor);
+ anchor.click();
+ anchor.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ---------- JSON BACKUP ---------- */
+function backupJSON(){
+ const data={
+  app:"Toolaxa Expense Tracker",
+  version:1,
+  exportedAt:new Date().toISOString(),
+  budget,
+  transactions
+ };
+
+ downloadFile(
+  "toolaxa-expense-backup-"+localDateString()+".json",
+  JSON.stringify(data,null,2),
+  "application/json"
+ );
+
+ toast("JSON backup downloaded.");
+}
+
+/* ---------- CSV EXPORT ---------- */
+function exportCSV(){
+ const rows=[
+  ["Date","Type","Category","Description","Payment Method","Amount"]
+ ];
+
+ transactions.slice()
+  .sort((a,b)=>(a.date||"").localeCompare(b.date||""))
+  .forEach(t=>{
+   rows.push([
+    t.date,
+    t.type,
+    t.category,
+    t.description,
+    t.payment,
+    t.amount
+   ]);
+  });
+
+ const csv=rows.map(row=>
+  row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
+ ).join("\r\n");
+
+ downloadFile(
+  "toolaxa-expenses-"+localDateString()+".csv",
+  "\uFEFF"+csv,
+  "text/csv;charset=utf-8"
+ );
+
+ toast("CSV report exported.");
+}
+
+/* ---------- IMPORT / RESTORE ---------- */
+function importJSON(file){
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);
+   const imported=Array.isArray(parsed)?parsed:parsed.transactions;
+
+   if(!Array.isArray(imported))throw new Error("Invalid format");
+
+   const clean=imported
+    .filter(t=>
+     t&&typeof t==="object"&&
+     Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&
+     /^\d{4}-\d{2}-\d{2}$/.test(String(t.date||""))
+    )
+    .map(t=>({
+     id:String(t.id||uid()),
+     createdAt:Number(t.createdAt)||Date.now(),
+     type:t.type==="income"?"income":"expense",
+     amount:Number(t.amount),
+     category:String(t.category||"Other"),
+     description:String(t.description||""),
+     date:String(t.date),
+     payment:String(t.payment||"Other")
+    }));
+
+   if(clean.length===0&&imported.length>0){
+    toast("No valid transactions found in this backup.");
+    return;
+   }
+
+   confirmAction(
+    "Restore "+clean.length+" transactions? Existing data will be replaced.",
+    ()=>{
+     transactions=clean;
+
+     if(!Array.isArray(parsed)&&parsed.budget!==undefined){
+      budget=Math.max(0,Number(parsed.budget)||0);
+     }
+
+     save();
+     localStorage.setItem(BUDGET_KEY,String(budget));
+     renderAll();
+     toast("Backup restored successfully.");
+    },
+    "Restore Backup"
+   );
+
+  }catch(error){
+   toast("Invalid backup file. Please select a valid JSON backup.");
+  }
+ };
+
+ reader.onerror=()=>{
+  toast("Could not read the selected file.");
+ };
+
+ reader.readAsText(file);
+}
+
+/* ---------- DARK MODE ---------- */
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem(THEME_KEY,dark?"dark":"light");
+
+ $("themeBtn").textContent=dark?"☀️":"🌙";
+}
+
+/* ---------- INIT ---------- */
+function init(){
+ load();
+
+ $("date").value=localDateString();
+ $("reportMonth").value=currentMonth();
+ setCategoryOptions("expense");
+
+ $("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+
+ renderAll();
+
+ $("expenseForm").addEventListener("submit",addOrUpdate);
+
+ $("type").addEventListener("change",()=>{
+  setCategoryOptions($("type").value);
+ });
+
+ $("cancelEdit").addEventListener("click",resetForm);
+ $("saveBudget").addEventListener("click",saveBudget);
+
+ $("searchInput").addEventListener("input",renderTransactions);
+ $("filterType").addEventListener("change",renderTransactions);
+ $("filterCategory").addEventListener("change",renderTransactions);
+ $("filterMonth").addEventListener("change",renderTransactions);
+ $("reportMonth").addEventListener("change",renderMonthlyReport);
+
+ $("themeBtn").addEventListener("click",toggleTheme);
+ $("backupBtn").addEventListener("click",backupJSON);
+ $("jsonBtn").addEventListener("click",backupJSON);
+ $("csvBtn").addEventListener("click",exportCSV);
+ $("printBtn").addEventListener("click",()=>window.print());
+ $("clearBtn").addEventListener("click",clearAll);
+
+ $("importBtn").addEventListener("click",()=>$("importFile").click());
+
+ $("importFile").addEventListener("change",event=>{
+  const file=event.target.files[0];
+  if(file)importJSON(file);
+  event.target.value="";
+ });
+
+ $("modalCancel").addEventListener("click",closeModal);
+
+ $("modalConfirm").addEventListener("click",()=>{
+  const callback=modalCallback;
+  closeModal();
+  if(callback)callback();
+ });
+
+ $("confirmModal").addEventListener("click",event=>{
+  if(event.target===$("confirmModal"))closeModal();
+ });
+
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeModal();
+ });
+}
+
+window.ExpenseTracker={
+ edit:editTransaction,
+ remove:deleteTransaction
+};
+
+document.addEventListener("DOMContentLoaded",init);
+
+})();
+</script>
+
+</body>
+</html>
