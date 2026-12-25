@@ -1,1931 +1,2227 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="google-adsense-account" content="ca-pub-8835121966907756">
-
-<title>Toolaxa - Free Online Tools in One Place</title>
-
-<meta name="description" content="Toolaxa provides free online calculators, PDF utilities, image editing tools, education converters and business tools for everyday tasks. Explore tools for work, study and personal use.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1764df">
-<meta name="google-site-verification" content="oLRbp0exIiNsVlyNDaDzxBgcRH5KpdTVX0psPuLf41I">
-
-<link rel="canonical" href="https://toolaxa.com/">
-<link rel="icon" type="image/png" href="assets/images/favicon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Toolaxa - Free Online Tools">
-<meta property="og:description" content="Free online tools for work, study and daily life.">
-<meta property="og:url" content="https://toolaxa.com/">
-<meta property="og:site_name" content="Toolaxa">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Toolaxa - Free Online Tools">
-<meta name="twitter:description" content="Explore free online calculators, image utilities, PDF tools, education converters and business tools.">
-
-<!-- Structured data for Toolaxa homepage -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Toolaxa",
-  "url": "https://toolaxa.com/",
-  "description": "Free online tools for calculations, image editing, PDF tasks, education and business utilities."
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What is Toolaxa?","acceptedAnswer":{"@type":"Answer","text":"Toolaxa is a website that provides a collection of online utilities for calculations, images, PDF tasks, education and business-related work."}},
-    {"@type":"Question","name":"Are the tools free to use?","acceptedAnswer":{"@type":"Answer","text":"Toolaxa offers free access to its available tools. Any specific limits or requirements are displayed on the individual tool page, where applicable."}},
-    {"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"Most tools can be accessed without signing up. If a particular feature has a requirement, its tool page will explain it."}},
-    {"@type":"Question","name":"Can I use Toolaxa on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"The website is designed to adapt to mobile, tablet and desktop screens. Some tasks, especially file or image handling, may be easier on a larger screen."}},
-    {"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"File handling depends on the individual tool. Some tools process files in your browser, while others may use external services. Review the information on the tool page and the Privacy Policy before using sensitive files."}},
-    {"@type":"Question","name":"How do I find a specific tool?","acceptedAnswer":{"@type":"Answer","text":"Use the search box in the tool collection or browse the category links near the top of the homepage."}}
-  ]
-}
-</script>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-05KPNRM3X5"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-05KPNRM3X5');
-</script>
-
-<style>
-:root {
-  --blue:#1764df;
-  --dark-blue:#104bb4;
-  --ink:#101828;
-  --muted:#667085;
-  --line:#e8edf5;
-  --bg:#f5f9ff;
-  --white:#fff;
-  --shadow:0 12px 35px rgba(30,70,140,.10);
-}
-
-* {box-sizing:border-box;margin:0;padding:0;}
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-body {
-  font-family:Inter,Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.6;
-}
-
-a {text-decoration:none;color:inherit;}
-button,input {font:inherit;}
-.container {width:min(1200px,calc(100% - 40px));margin:auto;}
-
-/* HEADER */
-
-.header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:rgba(255,255,255,.97);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 3px 15px rgba(0,0,0,.025);
-}
-
-.nav {
-  min-height:78px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.logo img {
-  width:195px;
-  max-height:58px;
-  object-fit:contain;
-  display:block;
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-.nav-links a {
-  font-size:13px;
-  font-weight:700;
-  color:#344054;
-}
-
-.nav-links a:hover {color:var(--blue);}
-
-.nav-links .nav-btn {
-  background:var(--blue);
-  color:white;
-  padding:10px 17px;
-  border-radius:9px;
-}
-
-.menu-btn {
-  display:none;
-  border:1px solid var(--line);
-  background:#fff;
-  border-radius:9px;
-  width:42px;
-  height:42px;
-  font-size:23px;
-  cursor:pointer;
-}
-
-/* HERO */
-
-.hero {
-  position:relative;
-  overflow:hidden;
-  padding:25px 0 20px;
-  background:
-    radial-gradient(circle at 75% 20%,#dceaff 0,transparent 35%),
-    linear-gradient(120deg,#f7faff,#eaf3ff);
-}
-
-.hero-grid {
-  display:grid;
-  grid-template-columns: .95fr 1.05fr;
-  align-items:center;
-  gap:30px;
-}
-
-.hero-content {position:relative;z-index:2;}
-
-.eyebrow {
-  display:inline-block;
-  padding:7px 14px;
-  border-radius:30px;
-  background:#e4edff;
-  color:var(--blue);
-  font-weight:800;
-  font-size:12px;
-  letter-spacing:.6px;
-}
-
-.hero h1 {
-  font-size:clamp(38px,5vw,64px);
-  line-height:1.06;
-  letter-spacing:-2px;
-  margin:20px 0;
-  font-weight:850;
-}
-
-.hero h1 span {color:var(--blue);}
-
-.hero-desc {
-  font-size:17px;
-  color:var(--muted);
-  max-width:510px;
-  margin-bottom:23px;
-}
-
-.hero-points {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px 18px;
-  margin:24px 0 28px;
-}
-
-.hero-point {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:700;
-  font-size:14px;
-}
-
-.point-icon {
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:white;
-  font-size:18px;
-  box-shadow:0 3px 10px rgba(0,0,0,.05);
-}
-
-.main-btn {
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  background:var(--blue);
-  color:white;
-  padding:15px 25px;
-  border-radius:50px;
-  font-weight:800;
-  font-size:16px;
-  box-shadow:0 8px 20px rgba(23,100,223,.22);
-  transition:.2s;
-}
-
-.main-btn:hover {
-  background:var(--dark-blue);
-  transform:translateY(-2px);
-}
-
-/* LAPTOP MOCKUP */
-
-.hero-visual {
-  position:relative;
-  min-width:0;
-  padding:25px 0;
-}
-
-.float-icon {
-  position:absolute;
-  width:64px;
-  height:64px;
-  border-radius:17px;
-  display:grid;
-  place-items:center;
-  font-size:31px;
-  background:white;
-  box-shadow:var(--shadow);
-  z-index:3;
-  animation:float 4s ease-in-out infinite;
-}
-
-.fi1 {top:0;left:4%;color:#e53b46;transform:rotate(-9deg);}
-.fi2 {top:5%;right:5%;color:#169d75;animation-delay:.5s;}
-.fi3 {bottom:22%;left:0;color:#7844db;animation-delay:1s;}
-.fi4 {bottom:12%;right:1%;color:#ed961d;animation-delay:1.5s;}
-
-@keyframes float {
-  0%,100% {margin-top:0;}
-  50% {margin-top:-10px;}
-}
-
-.laptop {
-  position:relative;
-  width:100%;
-  max-width:570px;
-  margin:30px auto 0;
-  z-index:2;
-}
-
-.laptop-screen {
-  background:#101827;
-  padding:12px;
-  border-radius:19px 19px 9px 9px;
-  box-shadow:0 18px 40px rgba(20,40,80,.22);
-  transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);
-}
-
-.screen-content {
-  min-height:300px;
-  border-radius:5px;
-  overflow:hidden;
-  background:white;
-  padding:15px;
-}
-
-.demo-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #edf0f5;
-  padding-bottom:12px;
-  gap:8px;
-}
-
-.demo-logo {
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:-.6px;
-}
-
-.demo-logo span {color:var(--blue);}
-
-.demo-menu {
-  display:flex;
-  gap:12px;
-  color:#667085;
-  font-size:9px;
-  font-weight:700;
-}
-
-.demo-hero {
-  text-align:center;
-  padding:28px 5px 17px;
-  background:linear-gradient(120deg,#f5f9ff,#edf4ff);
-  margin-top:10px;
-  border-radius:9px;
-}
-
-.demo-hero h3 {
-  font-size:23px;
-  line-height:1.2;
-  margin-bottom:7px;
-}
-
-.demo-hero h3 span {color:var(--blue);}
-
-.demo-hero p {
-  color:#667085;
-  font-size:10px;
-}
-
-.demo-search {
-  background:white;
-  padding:9px;
-  border:1px solid #e1e8f5;
-  border-radius:7px;
-  max-width:260px;
-  margin:13px auto 0;
-  text-align:left;
-  color:#98a2b3;
-  font-size:9px;
-}
-
-.demo-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-top:15px;
-}
-
-.demo-card {
-  background:#f7f9fc;
-  border:1px solid #edf0f5;
-  border-radius:8px;
-  padding:10px 4px;
-  text-align:center;
-  font-size:20px;
-}
-
-.demo-card small {
-  display:block;
-  font-size:8px;
-  color:#475467;
-  font-weight:700;
-  margin-top:3px;
-}
-
-.laptop-base {
-  width:110%;
-  height:15px;
-  margin-left:-5%;
-  background:linear-gradient(#e8edf5,#a9b3c2);
-  border-radius:2px 2px 18px 18px;
-  box-shadow:0 8px 14px rgba(0,0,0,.14);
-}
-
-.laptop-base:after {
-  content:"";
-  display:block;
-  width:18%;
-  height:5px;
-  margin:auto;
-  background:#8d99aa;
-  border-radius:0 0 7px 7px;
-}
-
-/* CATEGORY STRIP */
-
-.category-section {
-  padding:25px 0;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-}
-
-.category-grid {
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
-  gap:10px;
-}
-
-.category {
-  text-align:center;
-  padding:15px 7px;
-  border-radius:12px;
-  transition:.2s;
-  border:1px solid transparent;
-}
-
-.category:hover {
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-  border-color:var(--line);
-}
-
-.cat-icon {
-  width:49px;
-  height:49px;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  font-size:25px;
-  margin:0 auto 9px;
-}
-
-.category strong {
-  display:block;
-  font-size:12px;
-}
-
-.category small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.cat-red {background:#fff0f0;color:#e23b45;}
-.cat-green {background:#e8f9f1;color:#129c70;}
-.cat-purple {background:#f1eaff;color:#793de0;}
-.cat-orange {background:#fff3e4;color:#e58a18;}
-.cat-blue {background:#eaf2ff;color:#1764df;}
-.cat-pink {background:#fff0f6;color:#d63384;}
-
-/* SECTION COMMON */
-
-.section {padding:15px 0;}
-.section.soft {background:#f7f9fd;}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:32px;
-}
-
-.section-label {
-  font-size:11px;
-  color:var(--blue);
-  font-weight:900;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-}
-
-.section-heading h2 {
-  font-size:clamp(27px,3vw,36px);
-  line-height:1.25;
-  margin:8px 0;
-  letter-spacing:-.8px;
-}
-
-.section-heading p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* SEARCH */
-
-.search-box {
-  max-width:620px;
-  margin:0 auto 35px;
-  display:flex;
-  padding:6px;
-  background:#fff;
-  border:1px solid #e3eaf5;
-  border-radius:12px;
-  box-shadow:0 7px 22px rgba(30,70,140,.07);
-}
-
-.search-box input {
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:none;
-  padding:11px 13px;
-  font-size:14px;
-}
-
-.search-box button {
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:0 22px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.search-box button:hover {background:var(--dark-blue);}
-
-/* TOOL CARDS */
-
-.tools-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:17px;
-}
-
-.tool-card {
-  display:flex;
-  flex-direction:column;
-  min-height:195px;
-  padding:20px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:white;
-  transition:.22s;
-}
-
-.tool-card:hover {
-  transform:translateY(-5px);
-  border-color:#c5d6ff;
-  box-shadow:var(--shadow);
-}
-
-.tool-card[hidden] {display:none!important;}
-
-.tool-icon {
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  border-radius:12px;
-  margin-bottom:13px;
-}
-
-.tool-card h3 {
-  font-size:15px;
-  line-height:1.4;
-  margin-bottom:6px;
-}
-
-.tool-card p {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:15px;
-}
-
-.tool-link {
-  color:var(--blue);
-  font-size:12px;
-  font-weight:850;
-  margin-top:auto;
-}
-
-.coming-soon {
-  background:#fafbfc;
-  border-style:dashed;
-}
-
-.coming-soon .tool-link {color:#929cac;}
-
-.no-results {
-  display:none;
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
-  grid-column:1/-1;
-}
-
-.no-results.show {display:block;}
-
-.color-red {background:#fff0f0;}
-.color-blue {background:#eaf2ff;}
-.color-green {background:#e8f9f1;}
-.color-purple {background:#f1eaff;}
-.color-orange {background:#fff3e4;}
-
-/* HOMEPAGE GUIDE & FAQ */
-.home-guide {padding:46px 0;background:#fff;}
-.guide-content {max-width:920px;margin:0 auto;color:#475467;}
-.guide-content h2 {font-size:clamp(25px,3vw,34px);line-height:1.25;color:var(--ink);margin-bottom:12px;}
-.guide-content h3 {font-size:19px;color:var(--ink);margin:25px 0 8px;}
-.guide-content p {font-size:15px;margin:0 0 12px;}
-.guide-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0;}
-.guide-item {border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfdff;}
-.guide-item h3 {margin:0 0 6px;font-size:16px;}
-.guide-item p {font-size:14px;margin:0;color:var(--muted);}
-.faq-list {max-width:900px;margin:0 auto;}
-.faq-list details {padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;}
-.faq-list summary {font-weight:800;cursor:pointer;color:var(--ink);}
-.faq-list details p {color:var(--muted);font-size:14px;margin-top:10px;}
-@media(max-width:760px){.home-guide{padding:32px 0}.guide-list{grid-template-columns:1fr;gap:10px}.guide-content p{font-size:14px}}
-
-/* BENEFITS */
-
-.benefit-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-
-.benefit {
-  text-align:center;
-  padding:24px 14px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:white;
-}
-
-.benefit-icon {
-  font-size:28px;
-  margin-bottom:9px;
-}
-
-.benefit h3 {font-size:14px;}
-.benefit p {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-
-/* FOOTER */
-
-.footer {
-  background:#111d34;
-  color:#e6ecf5;
-  padding:15px 0 10px;
-}
-
-.footer-main {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding-bottom:10px;
-}
-
-.footer-brand img {
-  width:190px;
-  max-height:55px;
-  object-fit:contain;
-  background:#fff;
-  border-radius: 15px;
-}
-
-.footer-brand p {
-  color:#aebbd0;
-  font-size:13px;
-  margin-top:10px;
-}
-
-.footer-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px 22px;
-}
-
-.footer-links a {
-  font-size:12px;
-  color:#dce4f3;
-}
-
-.footer-links a:hover {color:white;text-decoration:underline;}
-
-.copyright {
-  border-top:1px solid rgba(255,255,255,.13);
-  padding-top:16px;
-  text-align:center;
-  font-size:11px;
-  color:#aebbd0;
-}
-
-/* SHOW MORE / SHOW LESS */
-
-.more-tools-btn {
-  display: block;
-  margin: 25px auto 0;
-  padding: 12px 28px;
-  border: 1px solid #d6e3fb;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--blue);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.more-tools-btn:hover {
-  background: #eaf2ff;
-  border-color: var(--blue);
-  transform: translateY(-2px);
-}
-
-.more-tools-btn[hidden] {
-  display: none !important;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1050px) {
-  .nav-links {gap:12px;}
-  .nav-links a {font-size:11px;}
-  .category-grid {grid-template-columns:repeat(4,1fr);}
-  .hero-grid {gap:15px;}
-}
-
-@media(max-width:760px) {
-  .container {width:calc(100% - 30px);}
-  .nav {min-height:68px;}
-  .logo img {width:165px;}
-  .menu-btn {display:block;}
-
-  .nav-links {
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="ca-pub-8835121966907756" name="google-adsense-account"/>
+  <title>
+   Toolaxa – Smart Online Tools for Work, Study &amp; Everyday Life
+  </title>
+  <meta content="Discover practical free online tools for PDF documents, image editing, calculators, education and business productivity. Fast, simple tools from Toolaxa." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="#f7f8fc" name="theme-color"/>
+  <meta content="oLRbp0exIiNsVlyNDaDzxBgcRH5KpdTVX0psPuLf41I" name="google-site-verification"/>
+  <link href="https://toolaxa.com/" rel="canonical"/>
+  <link href="assets/images/favicon.png" rel="icon" type="image/png"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Toolaxa – Smart Online Tools" property="og:title"/>
+  <meta content="Useful online tools for work, study and everyday tasks." property="og:description"/>
+  <meta content="https://toolaxa.com/" property="og:url"/>
+  <meta content="Toolaxa" property="og:site_name"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="Toolaxa – Smart Online Tools" name="twitter:title"/>
+  <meta content="Useful online tools for work, study and everyday tasks." name="twitter:description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-05KPNRM3X5">
+  </script>
+  <script>
+   window.dataLayer=window.dataLayer||[];
+function gtag(){
+    dataLayer.push(arguments);
+}
+gtag('js',new Date());
+gtag('config','G-05KPNRM3X5');
+  </script>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"WebSite","name":"Toolaxa","url":"https://toolaxa.com/","description":"Practical online tools for work, study, documents, images and everyday calculations."}
+  </script>
+  <style>
+   :root{
+    --bg:#f7f8fc;
+    --paper:#fff;
+    --ink:#172033;
+    --muted:#68738a;
+    --line:#e8ebf2;
+    --blue:#2459d3;
+    --blue2:#1746b3;
+    --pale:#edf3ff;
+    --navy:#111c35;
+    --green:#16866a;
+    --shadow:0 14px 38px rgba(26,45,86,.08);
+    --radius:18px
+}
+*{
+    box-sizing:border-box
+}
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px
+}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'DM Sans',Arial,sans-serif;
+    line-height:1.55
+}
+a{
+    color:inherit;
+    text-decoration:none
+}
+button,input{
+    font:inherit
+}
+button{
+    cursor:pointer
+}
+.wrap{
+    width:min(1180px,calc(100% - 44px));
+    margin:auto
+}
+.header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(225,230,240,.85)
+}
+.nav{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px
+}
+.brand{
+    display:flex;
+    align-items:center;
+    min-width:150px
+}
+.brand img{
+    width:174px;
+    max-height:52px;
+    object-fit:contain
+}
+.navlinks{
+    display:flex;
+    align-items:center;
+    gap:27px;
+    font-size:13px;
+    font-weight:700;
+    color:#4e5a70
+}
+.navlinks a:hover{
+    color:var(--blue)
+}
+.navright{
+    display:flex;
+    align-items:center;
+    gap:10px
+}
+.nav-search{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:11px;
+    padding:9px 12px;
+    color:#68738a;
+    font-size:12px;
+    display:flex;
+    gap:12px;
+    align-items:center
+}
+.kbd{
+    border: 1px solid #e5e8ef;
+    background: #f8f9fc;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 10px;
+    color: #778198;
+
+    width: 55px;
+    text-align: center;
+    display: inline-block;
+}
+.primary{
+    background:var(--blue);
+    color:#fff;
+    padding:11px 17px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:13px;
+    box-shadow:0 5px 13px #2459d32b
+}
+.primary:hover{
+    background:var(--blue2)
+}
+.mobile-toggle{
     display:none;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:10px;
+    width:42px;
+    height:42px;
+    font-size:20px
+}
+.hero{
+    padding:25px 0 24px;
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 84% 10%,#e3ecff 0,transparent 32%),linear-gradient(180deg,#fff 0%,#f7f8fc 100%)
+}
+.hero:before{
+    content:"";
     position:absolute;
-    top:68px;
-    left:0;
-    right:0;
-    background:white;
-    padding:12px 20px 18px;
-    border-bottom:1px solid var(--line);
-    box-shadow:0 12px 20px rgba(0,0,0,.08);
+    width:430px;
+    height:430px;
+    border:1px solid #e5ebfa;
+    border-radius:50%;
+    right:-180px;
+    top:-230px;
+    box-shadow:0 0 0 42px #f0f4fc,0 0 0 84px #f5f7fc
+}
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    align-items:center;
+    gap:55px;
+    position:relative
+}
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#edf3ff;
+    color:var(--blue);
+    padding:7px 12px;
+    border-radius:99px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.07em;
+    text-transform:uppercase
+}
+.eyebrow i{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#20a47d;
+    box-shadow:0 0 0 4px #d8f3e9
+}
+h1,h2,h3,p{
+    margin-top:0
+}
+h1{
+    font-family:Manrope,sans-serif;
+    font-size:clamp(42px,5.2vw,66px);
+    line-height:1.08;
+    letter-spacing:-2.7px;
+    margin:19px 0 18px;
+    font-weight:800;
+    max-width:650px
+}
+h1 span{
+    color:var(--blue)
+}
+.hero-copy{
+    font-size:17px;
+    color:var(--muted);
+    max-width:550px;
+    margin-bottom:25px
+}
+.hero-actions{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap
+}
+.secondary{
+    padding:11px 17px;
+    border:1px solid #dce2ed;
+    background:#fff;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:800;
+    color:#39465f
+}
+.hero-trust{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:27px;
+    color:#68738a;
+    font-size:12px;
+    font-weight:600
+}
+.hero-trust span{
+    display:flex;
+    align-items:center;
+    gap:7px
+}
+.hero-trust b{
+    color:#18876a;
+    font-size:14px
+}
+.hero-panel{
+    background:#fff;
+    border:1px solid #e7ebf4;
+    border-radius:23px;
+    padding:19px;
+    box-shadow:0 24px 70px rgba(29,56,110,.12);
+    transform:rotate(1deg)
+}
+.panel-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #edf0f5;
+    padding:1px 2px 15px;
+    margin-bottom:16px
+}
+.panel-top strong{
+    font-family:Manrope;
+    font-size:13px
+}
+.live{
+    font-size:10px;
+    color:#16866a;
+    background:#e9f8f2;
+    padding:5px 8px;
+    border-radius:20px;
+    font-weight:800
+}
+.panel-search{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#f6f8fc;
+    border:1px solid #e9edf4;
+    padding:12px;
+    border-radius:11px;
+    color:#8993a6;
+    font-size:12px
+}
+.panel-cats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:14px
+}
+.panel-cat{
+    background:#fafbfe;
+    border:1px solid #eef0f5;
+    border-radius:12px;
+    padding:13px 8px;
+    text-align:center
+}
+.panel-cat em{
+    display:block;
+    font-style:normal;
+    font-size:23px;
+    margin-bottom:5px
+}
+.panel-cat small{
+    font-size:10px;
+    font-weight:800;
+    color:#566178
+}
+.panel-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:14px;
+    padding:12px 3px 0;
+    border-top:1px solid #edf0f5;
+    font-size:10px;
+    color:#8a94a7
+}
+.panel-foot strong{
+    color:#263550
+}
+.quickbar{
+    margin-top:-1px;
+    background:#fff;
+    border-top:1px solid #edf0f5;
+    border-bottom:1px solid var(--line)
+}
+.quick-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:17px 0
+}
+.quick-title{
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:#8a94a7;
+    white-space:nowrap
+}
+.quicklinks{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap
+}
+.quicklinks a{
+    padding:8px 12px;
+    border:1px solid #e9edf4;
+    border-radius:9px;
+    background:#fff;
+    font-size:11px;
+    font-weight:700;
+    color:#4d5970
+}
+.quicklinks a:hover{
+    border-color:#b8caf5;
+    color:var(--blue);
+    background:#f8faff
+}
+.section{
+    padding:27px 0
+}
+.section.white{
+    background:#fff
+}
+.section-head{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:24px
+}
+.section-kicker{
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.13em;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin-bottom:7px
+}
+.section-head h2{
+    font-family:Manrope,sans-serif;
+    font-size:clamp(27px,3vw,36px);
+    letter-spacing:-1.1px;
+    margin:0 0 5px
+}
+.section-head p{
+    color:var(--muted);
+    font-size:13px;
+    margin:0
+}
+.text-link{
+    font-size:12px;
+    font-weight:800;
+    color:var(--blue);
+    white-space:nowrap
+}
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:13px
+}
+.category{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:17px 14px;
+    transition:.2s;
+    display:block
+}
+.category:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+    border-color:#cbd8f4
+}
+.cat-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:21px;
+    margin-bottom:12px;
+    background:#edf3ff
+}
+.category strong{
+    display:block;
+    font-size:13px;
+    margin-bottom:3px
+}
+.category small{
+    font-size:10px;
+    color:var(--muted)
+}
+.tool-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:20px;
+    flex-wrap:wrap
+}
+.chips{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap
+}
+.chip{
+    border:1px solid #e4e8f0;
+    background:#fff;
+    color:#657087;
+    padding:8px 12px;
+    border-radius:99px;
+    font-size:11px;
+    font-weight:700
+}
+.chip.active,.chip:hover{
+    background:#edf3ff;
+    border-color:#cbd9fb;
+    color:var(--blue)
+}
+.searchbar{
+    width:min(340px,100%);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#fff;
+    border:1px solid #e3e8f1;
+    border-radius:11px;
+    padding:0 12px;
+    height:43px
+}
+.searchbar input{
+    border:0;
+    outline:0;
+    min-width:0;
+    width:100%;
+    font-size:12px;
+    color:var(--ink)
+}
+.searchbar span{
+    color:#8792a6
+}
+.tool-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px
+}
+.tool-card{
+    cursor:pointer;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:17px;
+    min-height:176px;
+    display:flex;
     flex-direction:column;
-    align-items:stretch;
-    gap:0;
-  }
-
-  .nav-links.open {display:flex;}
-  .nav-links a {
-    padding:10px 5px;
-    font-size:14px;
-    border-bottom:1px solid #f0f2f7;
-  }
-  .nav-links .nav-btn {text-align:center;margin-top:10px;}
-
-  .hero {padding:20px 0 15px;}
-  .hero-grid {grid-template-columns:1fr;}
-  .hero-content {text-align:center;}
-  .hero-desc {margin:0 auto 20px;font-size:15px;}
-  .hero h1 {font-size:43px;letter-spacing:-1.5px;}
-  .hero-points {max-width:390px;margin:22px auto 25px;text-align:left;}
-  .hero-visual {max-width:560px;width:100%;margin:auto;}
-  .laptop {margin-top:25px;}
-  .screen-content {min-height:260px;}
-  .section {padding:15px 0;}
-  .tools-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-  .tool-card {padding:15px;min-height:190px;}
-  .benefit-grid {grid-template-columns:repeat(2,1fr);}
-  .footer-main {flex-direction:column;align-items:flex-start;}
+    position:relative;
+    transition:.2s
 }
-
-@media(max-width:420px) {
-  .hero h1 {font-size:36px;}
-  .hero-points {gap:10px;}
-  .hero-point {font-size:11px;}
-  .point-icon {width:29px;height:29px;font-size:15px;}
-  .float-icon {width:43px;height:43px;font-size:22px;}
-  .screen-content {min-height:225px;padding:9px;}
-  .demo-menu {gap:5px;font-size:7px;}
-  .demo-logo {font-size:13px;}
-  .demo-hero {padding:20px 4px 12px;}
-  .demo-hero h3 {font-size:18px;}
-  .demo-grid {gap:5px;}
-  .demo-card {font-size:16px;padding:7px 2px;}
-  .demo-card small {font-size:7px;}
-  .category-grid {grid-template-columns:repeat(4,1fr);gap:5px;}
-  .category {padding:10px 3px;}
-  .cat-icon {width:40px;height:40px;font-size:21px;}
-  .category strong {font-size:10px;}
-  .category small {font-size:9px;}
-  .tool-card {padding:12px;min-height:190px;}
-  .tool-card h3 {font-size:13px;}
-  .tool-card p {font-size:11px;}
-  .search-box input {font-size:12px;padding:10px 7px;}
-  .search-box button {padding:0 13px;font-size:12px;}
+.tool-card:focus-visible{
+    outline:3px solid rgba(23,100,223,.35);
+    outline-offset:3px;
 }
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
-  }
+.tool-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+    border-color:#cbd8f4
 }
-</style>
-</head>
+.tool-card[hidden]{
+    display:none!important
+}
+.tool-card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    margin-bottom:13px
+}
+.tool-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#edf3ff;
+    display:grid;
+    place-items:center;
+    font-size:21px
+}
+.fav{
+    border:0;
+    background:transparent;
+    color:#a5adbd;
+    font-size:19px;
+    padding:0 2px;
+    line-height:1
+}
+.fav.active{
+    color:#e45b75
+}
+.tool-card h3{
+    font-size:13px;
+    line-height:1.35;
+    margin:0 0 6px
+}
+.tool-card p{
+    font-size:11px;
+    line-height:1.5;
+    color:var(--muted);
+    margin:0 0 13px
+}
+.tool-card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:auto
+}
+.tool-card-bottom a{
+    font-size:11px;
+    font-weight:800;
+    color:var(--blue)
+}
+.tool-tag{
+    font-size:9px;
+    color:#8a94a7;
+    background:#f5f7fb;
+    padding:4px 7px;
+    border-radius:6px;
 
-<body>
-
-<!-- HEADER -->
-<header class="header">
-  <div class="container nav">
-    <a href="index.html" class="logo" aria-label="Toolaxa Home">
-      <img src="assets/images/toolaxa-logo.png"
-           alt="Toolaxa - Free Online Tools"
-           width="195" height="58">
+}
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+    background:#fff;
+    border:1px dashed #d9dfeb;
+    border-radius:15px
+}
+.empty[hidden]{
+    display:none
+}
+.dual-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px
+}
+.mini-panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:17px;
+    padding:20px
+}
+.mini-panel h3{
+    font-family:Manrope;
+    font-size:17px;
+    margin:0 0 5px
+}
+.mini-panel>p{
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:14px
+}
+.mini-list{
+    display:grid;
+    gap:8px
+}
+.mini-row{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:9px;
+    border-radius:10px;
+    background:#fafbfe
+}
+.mini-row .mini-emoji{
+    width:34px;
+    height:34px;
+    border-radius:9px;
+    background:#edf3ff;
+    display:grid;
+    place-items:center
+}
+.mini-row strong{
+    font-size:11px;
+    display:block
+}
+.mini-row small{
+    font-size:9px;
+    color:#8a94a7
+}
+.mini-row .mini-open{
+    margin-left:auto;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:800
+}
+.benefits{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:13px
+}
+.benefit{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:20px
+}
+.benefit-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#edf3ff;
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    margin-bottom:13px
+}
+.benefit h3{
+    font-size:13px;
+    margin:0 0 5px
+}
+.benefit p{
+    font-size:11px;
+    color:var(--muted);
+    margin:0
+}
+.guide{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:45px;
+    align-items:start
+}
+.guide h2{
+    font-family:Manrope;
+    font-size:30px;
+    line-height:1.2;
+    letter-spacing:-1px
+}
+.guide p{
+    font-size:13px;
+    color:var(--muted)
+}
+.guide-steps{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px
+}
+.step{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:16px
+}
+.step b{
+    display:block;
+    font-size:11px;
+    margin-bottom:5px
+}
+.step span{
+    font-size:11px;
+    color:var(--muted)
+}
+.faq{
+    max-width:1150px;
+    margin:auto
+}
+.faq details{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:15px 17px;
+    margin-bottom:9px
+}
+.faq summary{
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer
+}
+.faq details p{
+    font-size:11px;
+    color:var(--muted);
+    margin:9px 0 0
+}
+.footer{
+    background:#111c35;
+    color:#eaf0fb;
+    padding:20px 0 20px
+}
+.footer-main{
+    display:flex;
+    justify-content:space-between;
+    gap:35px;
+    padding-bottom:28px
+}
+.footer-brand img{
+    width:150px;
+    max-height:48px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:8px
+}
+.footer-brand p{
+    font-size:11px;
+    color:#aab6cb;
+    margin:12px 0 0;
+    max-width:260px
+}
+.footer-cols{
+    display:flex;
+    gap:65px
+}
+.footer-col strong{
+    display:block;
+    font-size:11px;
+    margin-bottom:12px
+}
+.footer-col a{
+    display:block;
+    color:#aab6cb;
+    font-size:11px;
+    margin:8px 0
+}
+.footer-col a:hover{
+    color:#fff
+}
+.copyright{
+    border-top:1px solid #2c3850;
+    padding-top:17px;
+    text-align:center;
+    color:#9eabc1;
+    font-size:10px
+}
+.modal-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(12,20,38,.52);
+    z-index:100;
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:12vh 18px 20px
+}
+.modal-backdrop.open{
+    display:flex
+}
+.search-modal{
+    width:min(590px,100%);
+    background:#fff;
+    border-radius:17px;
+    box-shadow:0 25px 80px #09152d55;
+    overflow:hidden
+}
+.modal-input{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:17px;
+    border-bottom:1px solid var(--line)
+}
+.modal-input input{
+    border:0;
+    outline:0;
+    flex:1;
+    min-width:0;
+    font-size:15px
+}
+.modal-input button{
+    border:1px solid var(--line);
+    background:#f8f9fc;
+    border-radius:6px;
+    padding:3px 7px;
+    color:#778198;
+    font-size:10px
+}
+.modal-hint{
+    padding:11px 17px;
+    font-size:10px;
+    color:#8a94a7
+}
+@media(max-width:1000px){
+    .navlinks{
+        gap:15px
+    }
+    .navlinks a{
+        font-size:12px
+    }
+    .hero-grid{
+        gap:30px
+    }
+    .category-grid{
+        grid-template-columns:repeat(3,1fr)
+    }
+    .tool-grid{
+        grid-template-columns:repeat(3,1fr)
+    }
+}
+@media(max-width:760px){
+    .wrap{
+        width:min(100% - 30px,600px)
+    }
+    .nav{
+        height:66px
+    }
+    .brand img{
+        width:145px
+    }
+    .mobile-toggle{
+        display:block
+    }
+    .navlinks{
+        display:none;
+        position:absolute;
+        top:66px;
+        left:0;
+        right:0;
+        background:#fff;
+        padding:12px 20px 18px;
+        border-bottom:1px solid var(--line);
+        box-shadow:var(--shadow);
+        flex-direction:column;
+        align-items:stretch;
+        gap:0
+    }
+    .navlinks.open{
+        display:flex
+    }
+    .navlinks a{
+        padding:12px 3px;
+        border-bottom:1px solid #f0f2f6
+    }
+    .navright .nav-search{
+        display:none
+    }
+    .navright .primary{
+        display:none
+    }
+    .hero{
+        padding:15px 0 10px
+    }
+    .hero-grid{
+        grid-template-columns:1fr;
+        gap:27px
+    }
+    .hero-copy{
+        font-size:15px
+    }
+    h1{
+        font-size:clamp(39px,10vw,54px);
+        letter-spacing:-1.8px
+    }
+    .hero-panel{
+        transform:none;
+        max-width:500px;
+        margin:auto;
+        width:100%
+    }
+    .quick-inner{
+        display:block;
+        padding:14px 0
+    }
+    .quick-title{
+        display:block;
+        margin-bottom:9px
+    }
+    .section{
+        padding:22px 0
+    }
+    .section-head{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:8px
+    }
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:9px
+    }
+    .category{
+        padding:13px
+    }
+    .tool-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px
+    }
+    .tool-card{
+        padding:13px;
+        min-height:172px
+    }
+    .tool-toolbar{
+        align-items:stretch
+    }
+    .searchbar{
+        width:100%
+    }
+    .dual-grid{
+        grid-template-columns:1fr
+    }
+    .benefits{
+        grid-template-columns:repeat(2,1fr)
+    }
+    .guide{
+        grid-template-columns:1fr;
+        gap:15px
+    }
+    .guide-steps{
+        gap:8px
+    }
+    .footer-main{
+        flex-direction:column
+    }
+    .footer-cols{
+        gap:35px
+    }
+}
+@media(max-width:390px){
+    .tool-grid{
+        grid-template-columns:1fr 1fr
+    }
+    .tool-card{
+        padding:11px
+    }
+    .tool-card h3{
+        font-size:12px
+    }
+    .tool-card p{
+        font-size:10px
+    }
+    .hero-trust{
+        gap:10px
+    }
+    .panel-cats{
+        gap:6px
+    }
+    .panel-cat{
+        padding:10px 4px
+    }
+}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important
+    }
+}
+  </style>
+ </head>
+ <body>
+  <header class="header">
+   <div class="wrap nav">
+    <a aria-label="Toolaxa home" class="brand" href="index.html">
+     <img alt="Toolaxa" height="52" src="assets/images/toolaxa-logo.png" width="174"/>
     </a>
-
-    <button class="menu-btn" id="menuBtn"
-            aria-label="Open menu"
-            aria-expanded="false">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#popular">Popular Tools</a>
-      <a href="#image-tools">Images</a>
-      <a href="#calculators">Calculators</a>
-      <a href="#pdf-tools">PDF Tools</a>
-      <a href="about.html">About</a>
-      <a href="#popular" class="nav-btn">Explore Tools</a>
+    <nav class="navlinks" id="navlinks">
+     <a href="#home">
+      Home
+     </a>
+     <a href="#categories">
+      Categories
+     </a>
+     <a href="#tools">
+      All Tools
+     </a>
+     <a href="#popular">
+      Popular
+     </a>
+     <a href="about.html">
+      About
+     </a>
+     <a href="contact.html">
+      Contact
+     </a>
     </nav>
-  </div>
-</header>
-
-<main>
-
-<!-- HERO SECTION -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
-
-    <div class="hero-content">
-      <span class="eyebrow">✦ FREE ONLINE TOOLKIT</span>
-
+    <div class="navright">
+     <button class="nav-search" id="openSearch" type="button">
+      ⌕ Search tools
+      <span class="kbd">
+       Ctrl K
+      </span>
+     </button>
+     <a class="primary" href="#tools">
+      Explore tools ↗
+     </a>
+     <button aria-expanded="false" aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
+      ☰
+     </button>
+    </div>
+   </div>
+  </header>
+  <main>
+   <section class="hero" id="home">
+    <div class="wrap hero-grid">
+     <div>
+      <span class="eyebrow">
+       <i>
+       </i>
+       YOUR EVERYDAY DIGITAL TOOLKIT
+      </span>
       <h1>
-        Free Online<br>
-        <span>Tools in One Place</span>
+       Get more done.
+       <br/>
+       <span>
+        With the right tools.
+       </span>
       </h1>
-
-      <p class="hero-desc">
-        Find practical online tools for calculations, image editing, PDFs,
-        learning, business tasks and everyday needs—all from one place.
+      <p class="hero-copy">
+       A thoughtfully organized collection of practical online tools for documents, images, calculations, learning and work — designed to make everyday tasks simpler.
       </p>
-
-      <div class="hero-points">
-        <div class="hero-point">
-          <span class="point-icon">⚡</span>
-          100% Free Tools
-        </div>
-        <div class="hero-point">
-          <span class="point-icon">❤️</span>
-          No Sign-up
-        </div>
-        <div class="hero-point">
-          <span class="point-icon">💻</span>
-          All Devices
-        </div>
-        <div class="hero-point">
-          <span class="point-icon">🛡️</span>
-          Easy to Use
-        </div>
+      <div class="hero-actions">
+       <a class="primary" href="#tools">
+        Explore all tools  →
+       </a>
+       <button class="secondary" id="heroSearch" type="button">
+        ⌕  Find a tool
+        <span class="kbd">
+         Ctrl K
+        </span>
+       </button>
       </div>
-
-      <a href="#categories" class="main-btn">
-        🌐 Explore Free Tools <span>➜</span>
-      </a>
-    </div>
-
-    <!-- LAPTOP MOCKUP -->
-    <div class="hero-visual">
-
-      <div class="float-icon fi1">📕</div>
-      <div class="float-icon fi2">🖼️</div>
-      <div class="float-icon fi3">〈/〉</div>
-      <div class="float-icon fi4">🧮</div>
-
-      <div class="laptop">
-        <div class="laptop-screen">
-          <div class="screen-content">
-
-            <div class="demo-header">
-              <div class="demo-logo">
-                Tool<span>axa</span>
-              </div>
-              <div class="demo-menu">
-                <span>Home</span>
-                <span>Categories</span>
-                <span>All Tools</span>
-                <span>About</span>
-              </div>
-            </div>
-
-            <div class="demo-hero">
-              <h3>All Tools in <span>One Place</span></h3>
-              <p>Explore free online tools for work, study and daily life.</p>
-              <div class="demo-search">🔍 Search for a tool...</div>
-            </div>
-
-            <div class="demo-grid">
-              <div class="demo-card">📄<small>PDF Tools</small></div>
-              <div class="demo-card">🖼️<small>Image Tools</small></div>
-              <div class="demo-card">📚<small>Education</small></div>
-              <div class="demo-card">🧮<small>Calculators</small></div>
-              <div class="demo-card">🏢<small>Business</small></div>
-              <div class="demo-card">📝<small>Text Tools</small></div>
-              <div class="demo-card">📝<small>Text Tools</small></div>
-              <div class="demo-card">▦<small>All Tools</small></div>
-            </div>
-
-          </div>
-        </div>
-        <div class="laptop-base"></div>
+      <div class="hero-trust">
+       <span>
+        <b>
+         ✓
+        </b>
+        Simple to use
+       </span>
+       <span>
+        <b>
+         ✓
+        </b>
+        Mobile friendly
+       </span>
+       <span>
+        <b>
+         ✓
+        </b>
+        No account for most tools
+       </span>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-<section class="category-section" id="categories">
-  <div class="container category-grid">
-
-    <a href="#pdf-tools" class="category">
-      <div class="cat-icon cat-red">📕</div>
-      <strong>PDF Tools</strong>
-      <small>Documents</small>
-    </a>
-
-    <a href="#image-tools" class="category">
-      <div class="cat-icon cat-green">🖼️</div>
-      <strong>Image Tools</strong>
-      <small>Photo Editing</small>
-    </a>
-
-    <a href="#education-science" class="category">
-      <div class="cat-icon cat-purple">📚</div>
-      <strong>Education & Science</strong>
-      <small>Learning Utilities</small>
-    </a>
-
-    <a href="#calculators" class="category">
-      <div class="cat-icon cat-orange">🧮</div>
-      <strong>Calculators</strong>
-      <small>Calculations</small>
-    </a>
-
-    <a href="#business-tools" class="category">
-      <div class="cat-icon cat-blue">🏢</div>
-      <strong>Business & Work</strong>
-      <small>Documents & Planning</small>
-    </a>
-
-    <a href="#popular" class="category">
-      <div class="cat-icon cat-orange">📷</div>
-      <strong>Photo & Reports</strong>
-      <small>Photo Report Maker</small>
-    </a>
-
-    <a href="#text-tools" class="category">
-      <div class="cat-icon cat-pink">T</div>
-      <strong>Text Tools</strong>
-      <small>Text & Voice</small>
-    </a>
-
-    <a href="#popular" class="category">
-      <div class="cat-icon cat-blue">▦</div>
-      <strong>All Tools</strong>
-      <small>View Tools</small>
-    </a>
-
-  </div>
-</section>
-
-<!-- SEARCH AND POPULAR TOOLS -->
-<section class="section" id="popular">
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">EXPLORE TOOLAXA</span>
-      <h2>Find the Right Tool for Your Task</h2>
-      <p>Choose a tool by name or task. Search the collection below, or browse the categories to find a utility for your needs.</p>
-    </div>
-
-    <form class="search-box" id="toolSearch">
-      <input type="search" id="searchInput"
-             placeholder="Search tools... e.g. Age Calculator"
-             aria-label="Search tools">
-      <button type="submit">Search 🔍</button>
-    </form>
-
-    <div class="tools-grid" id="searchResults">
-
-      <a href="photo-report-maker.html" class="tool-card">
-        <div class="tool-icon color-blue">📱</div>
-        <h3>Photo to Report</h3>
-        <p>Create Report from photo and download in pdf and docx.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/merge-pdf.html" class="tool-card"
-         data-search="merge combine join pdf">
-        <div class="tool-icon color-red">📑</div>
-        <h3>Merge PDF</h3>
-        <p>Combine multiple PDF files into one.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/image-to-pdf.html" class="tool-card"
-         data-search="image jpg photo to pdf converter">
-        <div class="tool-icon color-red">📕</div>
-        <h3>JPG to PDF</h3>
-        <p>Convert images into PDF documents.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/split-pdf.html" class="tool-card"
-         data-search="split pdf pages">
-        <div class="tool-icon color-red">✂️</div>
-        <h3>Split PDF</h3>
-        <p>Separate selected pages from PDF files.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/qr-code-generator.html" class="tool-card"
-         data-search="qr code generator website whatsapp upi contact">
-        <div class="tool-icon color-purple">▦</div>
-        <h3>QR Code Generator</h3>
-        <p>Create QR codes for websites, WhatsApp, UPI and contacts.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/age-calculator.html" class="tool-card"
-         data-search="age calculator birthday date">
-        <div class="tool-icon color-purple">🎂</div>
-        <h3>Age Calculator</h3>
-        <p>Calculate exact age in years, months and days.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/emi-calculator.html" class="tool-card"
-         data-search="emi loan monthly payment">
-        <div class="tool-icon color-blue">💰</div>
-        <h3>EMI Calculator</h3>
-        <p>Calculate your monthly loan EMI.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/sip-calculator.html" class="tool-card"
-         data-search="sip mutual fund investment">
-        <div class="tool-icon color-green">📈</div>
-        <h3>SIP Calculator</h3>
-        <p>Estimate returns on monthly SIP investments.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/gst-calculator.html" class="tool-card"
-         data-search="gst tax calculator">
-        <div class="tool-icon color-orange">🧮</div>
-        <h3>GST Calculator</h3>
-        <p>Calculate GST amounts easily.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/image-compressor.html" class="tool-card"
-         data-search="image photo compressor jpg png webp">
-        <div class="tool-icon color-orange">📸</div>
-        <h3>Image Compressor</h3>
-        <p>Reduce image file size with useful quality.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/photo-resizer.html" class="tool-card"
-         data-search="photo image resizer resize">
-        <div class="tool-icon color-blue">📐</div>
-        <h3>Photo Resizer</h3>
-        <p>Resize photos with custom dimensions.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/signature-maker.html" class="tool-card"
-         data-search="signature maker digital signature">
-        <div class="tool-icon color-green">✍️</div>
-        <h3>Signature Maker</h3>
-        <p>Create digital signatures online.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/background-remover.html" class="tool-card"
-         data-search="background remover image">
-        <div class="tool-icon color-purple">🪄</div>
-        <h3>Background Remover</h3>
-        <p>Remove backgrounds from images.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/passport-photo-maker.html" class="tool-card"
-         data-search="passport size photo maker">
-        <div class="tool-icon color-blue">🪪</div>
-        <h3>Passport Photo Maker</h3>
-        <p>Create passport-size photographs.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/scientific-calculator.html" class="tool-card"
-         data-search="scientific calculator mathematics">
-        <div class="tool-icon color-purple">🧮</div>
-        <h3>Scientific Calculator</h3>
-        <p>Calculate trigonometry, logarithms and more.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/speed-distance-time.html" class="tool-card"
-         data-search="speed distance time calculator">
-        <div class="tool-icon color-blue">🚗</div>
-        <h3>Speed, Distance & Time</h3>
-        <p>Calculate speed, distance and travel time.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/force-calculator.html" class="tool-card"
-         data-search="force mass acceleration physics">
-        <div class="tool-icon color-orange">⚖️</div>
-        <h3>Force Calculator</h3>
-        <p>Calculate force using mass and acceleration.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/percentage-marks-calculator.html" class="tool-card"
-         data-search="percentage marks exam result">
-        <div class="tool-icon color-green">📊</div>
-        <h3>Percentage & Marks</h3>
-        <p>Calculate marks and exam percentage.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/gpa-cgpa-calculator.html" class="tool-card"
-         data-search="gpa cgpa grade percentage">
-        <div class="tool-icon color-purple">🎓</div>
-        <h3>GPA / CGPA Calculator</h3>
-        <p>Calculate GPA, CGPA and percentage.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/density-calculator.html" class="tool-card"
-         data-search="density mass volume">
-        <div class="tool-icon color-blue">🧪</div>
-        <h3>Density Calculator</h3>
-        <p>Calculate density using mass and volume.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/molar-mass-calculator.html" class="tool-card"
-         data-search="molar mass chemistry molecular">
-        <div class="tool-icon color-green">⚗️</div>
-        <h3>Molar Mass Calculator</h3>
-        <p>Calculate molecular and molar mass.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/temperature-converter.html" class="tool-card"
-         data-search="temperature converter celsius fahrenheit kelvin">
-        <div class="tool-icon color-orange">🌡️</div>
-        <h3>Temperature Converter</h3>
-        <p>Convert Celsius, Fahrenheit and Kelvin.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/quotation-generator.html" class="tool-card"
-         data-search="quotation generator business estimate">
-        <div class="tool-icon color-blue">📄</div>
-        <h3>Quotation Generator</h3>
-        <p>Create professional quotations for clients.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/invoice-generator.html" class="tool-card"
-         data-search="invoice generator gst bill">
-        <div class="tool-icon color-green">🧾</div>
-        <h3>Invoice Generator</h3>
-        <p>Create professional business invoices.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <a href="tools/internet-speed-test.html" class="tool-card"
-         data-search="internet speed test download upload ping">
-        <div class="tool-icon color-blue">📶</div>
-        <h3>Internet Speed Test</h3>
-        <p>Test your internet connection for free.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-      <div class="no-results" id="noResults">
-        No matching tools found. Please try another search.
+     </div>
+     <div class="hero-panel">
+      <div class="panel-top">
+       <strong>
+        Explore the Toolaxa collection
+       </strong>
+       <span class="live">
+        ● READY TO USE
+       </span>
       </div>
-
+      <div class="panel-search">
+       ⌕   Search by tool name or task
+       <span style="margin-left:auto">
+        ⌘
+       </span>
+      </div>
+      <div class="panel-cats">
+       <div class="panel-cat">
+        <em>
+         📄
+        </em>
+        <small>
+         PDF &amp; Documents
+        </small>
+       </div>
+       <div class="panel-cat">
+        <em>
+         🖼️
+        </em>
+        <small>
+         Images &amp; Photos
+        </small>
+       </div>
+       <div class="panel-cat">
+        <em>
+         🧮
+        </em>
+        <small>
+         Calculators
+        </small>
+       </div>
+       <div class="panel-cat">
+        <em>
+         🎓
+        </em>
+        <small>
+         Education
+        </small>
+       </div>
+       <div class="panel-cat">
+        <em>
+         💼
+        </em>
+        <small>
+         Business
+        </small>
+       </div>
+       <div class="panel-cat">
+        <em>
+         ✍️
+        </em>
+        <small>
+         Text &amp; Voice
+        </small>
+       </div>
+      </div>
+      <div class="panel-foot">
+       <span>
+        Useful tools, clearly organized
+       </span>
+       <strong>
+        Toolaxa.com ↗
+       </strong>
+      </div>
+     </div>
     </div>
-  </div>
-</section>
-
-<!-- IMAGE TOOLS -->
-<section class="section soft" id="image-tools">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">EDIT & CREATE</span>
-      <h2>Image Tools</h2>
-      <p>Manage and edit your images with easy online tools.</p>
+   </section>
+   <div class="quickbar">
+    <div class="wrap quick-inner">
+     <span class="quick-title">
+      Quick access
+     </span>
+     <div class="quicklinks">
+      <a href="#popular">
+       Popular tools
+      </a>
+      <a href="#recent">
+       Recently used
+      </a>
+      <a href="#favorites">
+       Your favorites
+      </a>
+      <a href="#tools">
+       Browse all tools ↗
+      </a>
+     </div>
     </div>
-
-    <div class="tools-grid">
-      <a href="tools/image-compressor.html" class="tool-card">
-        <div class="tool-icon color-orange">📸</div>
-        <h3>Image Compressor</h3>
-        <p>Compress JPG, PNG and WebP images.</p>
-        <span class="tool-link">Use Tool →</span>
+   </div>
+   <section class="section white" id="categories">
+    <div class="wrap">
+     <div class="section-head">
+      <div>
+       <div class="section-kicker">
+        Browse by category
+       </div>
+       <h2>
+        What do you need to do?
+       </h2>
+       <p>
+        Start with a category to find the right utility for your task.
+       </p>
+      </div>
+      <a class="text-link" href="#tools">
+       View all tools →
       </a>
-      <a href="tools/photo-resizer.html" class="tool-card">
-        <div class="tool-icon color-blue">📐</div>
-        <h3>Photo Resizer</h3>
-        <p>Resize photos to custom dimensions.</p>
-        <span class="tool-link">Use Tool →</span>
+     </div>
+     <div class="category-grid">
+      <a class="category" data-category-link="image-tools" href="#tools">
+       <span class="cat-icon">
+        🖼️
+       </span>
+       <strong>
+        Image &amp; Photo
+       </strong>
+       <small>
+        Prepare, resize and optimize images
+       </small>
       </a>
-      <a href="tools/signature-maker.html" class="tool-card">
-        <div class="tool-icon color-green">✍️</div>
-        <h3>Signature Maker</h3>
-        <p>Create digital signatures online.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="calculators" href="#tools">
+       <span class="cat-icon">
+        🧮
+       </span>
+       <strong>
+        Calculators
+       </strong>
+       <small>
+        Everyday, finance and practical calculations
+       </small>
       </a>
-      <a href="tools/background-remover.html" class="tool-card">
-        <div class="tool-icon color-purple">🪄</div>
-        <h3>Background Remover</h3>
-        <p>Remove image backgrounds.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="education-science" href="#tools">
+       <span class="cat-icon">
+        🎓
+       </span>
+       <strong>
+        Education &amp; Science
+       </strong>
+       <small>
+        Learning, science and measurement utilities
+       </small>
       </a>
-      <a href="tools/passport-photo-maker.html" class="tool-card">
-        <div class="tool-icon color-blue">👩🏻‍💼</div>
-        <h3>Passport Photo Maker</h3>
-        <p>Create passport-size photos.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="pdf-tools" href="#tools">
+       <span class="cat-icon">
+        📄
+       </span>
+       <strong>
+        PDF &amp; Documents
+       </strong>
+       <small>
+        Create and manage document files
+       </small>
       </a>
-      <a href="tools/id-card-maker.html" class="tool-card">
-        <div class="tool-icon color-blue">🪪</div>
-        <h3>ID Card Maker</h3>
-        <p>Create professional ID Card. Download both sides together in PNG or PDF format.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="business-tools" href="#tools">
+       <span class="cat-icon">
+        💼
+       </span>
+       <strong>
+        Business &amp; Productivity
+       </strong>
+       <small>
+        Tools for teams, projects and daily work
+       </small>
       </a>
-      <a href="tools/image-to-emoji.html" class="tool-card">
-        <div class="tool-icon color-blue">😎</div>
-        <h3>Image to Emoji</h3>
-        <p>Create emogi and download emogi and copy link.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="text-tools" href="#tools">
+       <span class="cat-icon">
+        ✍️
+       </span>
+       <strong>
+        Text &amp; Voice
+       </strong>
+       <small>
+        Create, convert and work with text
+       </small>
       </a>
-      <a href="tools/image-to-icon.html" class="tool-card">
-        <div class="tool-icon color-blue">✦</div>
-        <h3>Image to Icon</h3>
-        <p>Create icon and download icon and copy link.</p>
-        <span class="tool-link">Use Tool →</span>
+      <a class="category" data-category-link="popular" href="#tools">
+       <span class="cat-icon">
+        ✦
+       </span>
+       <strong>
+        General Utilities
+       </strong>
+       <small>
+        Useful tools for common tasks
+       </small>
       </a>
-
+     </div>
     </div>
-  </div>
-</section>
-
-<!-- CALCULATORS -->
-<section class="section" id="calculators">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">MONEY & NUMBERS</span>
-      <h2>Online Calculators</h2>
-      <p>Make daily and financial calculations simpler.</p>
+   </section>
+   <section class="section" id="popular">
+    <div class="wrap">
+     <div class="section-head">
+      <div>
+       <div class="section-kicker">
+        Made for everyday tasks
+       </div>
+       <h2>
+        Popular tools
+       </h2>
+       <p>
+        Tools you can open and use in just a few clicks.
+       </p>
+      </div>
+      <a class="text-link" href="#tools">
+       Explore collection →
+      </a>
+     </div>
+     <div class="tool-grid" id="popularGrid">
+     </div>
     </div>
-
-    <div class="tools-grid">
-      <a href="tools/gpa-cgpa-calculator.html" class="tool-card">
-        <div class="tool-icon color-purple">🎓</div>
-        <h3>GPA / CGPA Calculator</h3>
-        <p>Calculate GPA, CGPA and percentage.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/density-calculator.html" class="tool-card">
-        <div class="tool-icon color-blue">🧪</div>
-        <h3>Density Calculator</h3>
-        <p>Calculate density using mass and volume.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/molar-mass-calculator.html" class="tool-card">
-        <div class="tool-icon color-green">⚗️</div>
-        <h3>Molar Mass Calculator</h3>
-        <p>Calculate molecular and molar mass.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/scientific-calculator.html" class="tool-card">
-        <div class="tool-icon color-purple">🧮</div>
-        <h3>Scientific Calculator</h3>
-        <p>Calculate trigonometry and logarithms.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/force-calculator.html" class="tool-card">
-        <div class="tool-icon color-orange">⚖️</div>
-        <h3>Force Calculator</h3>
-        <p>Calculate force using mass and acceleration.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/age-calculator.html" class="tool-card">
-        <div class="tool-icon color-purple">🎂</div>
-        <h3>Age Calculator</h3>
-        <p>Calculate exact age in years, months and days.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/emi-calculator.html" class="tool-card">
-        <div class="tool-icon color-blue">🏦</div>
-        <h3>EMI Calculator</h3>
-        <p>Calculate monthly loan payments.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/sip-calculator.html" class="tool-card">
-        <div class="tool-icon color-green">📈</div>
-        <h3>SIP Calculator</h3>
-        <p>Estimate SIP investment returns.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/gst-calculator.html" class="tool-card">
-        <div class="tool-icon color-orange">🧮</div>
-        <h3>GST Calculator</h3>
-        <p>Calculate GST amounts quickly.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/ip-calculator.html" class="tool-card">
-        <div class="tool-icon color-orange">🔢</div>
-        <h3>IP Calculator</h3>
-        <p>Calculate IPv4 network details.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/bmi-calculator.html" class="tool-card">
-        <div class="tool-icon color-green">⚖️</div>
-        <h3>BMI Calculator</h3>
-        <p>Calculate your Body Mass Index.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/electricity-consumption-calculator.html" class="tool-card">
-          <div class="tool-icon color-green">⚡</div>
-          <h3>Electricity Consumption Calculator</h3>
-          <p>Calculate electricity consumption in units (kWh), estimate equipment-wise power usage, and calculate electricity bills.</p>
-          <span class="tool-link">Use Tool →</span>
-      </a>
+   </section>
+   <section class="section white" id="tools">
+    <div class="wrap">
+     <div class="section-head">
+      <div>
+       <div class="section-kicker">
+        The complete collection
+       </div>
+       <h2>
+        Find your tool
+       </h2>
+       <p>
+        Search the collection or filter by category.
+       </p>
+      </div>
+      <span class="tool-tag" id="toolCount">
+       43 tools
+      </span>
+     </div>
+     <div class="tool-toolbar">
+      <div class="chips" id="filterChips">
+       <button class="chip active" data-filter="all">
+        All tools
+       </button>
+       <button class="chip" data-filter="image-tools">
+        Images
+       </button>
+       <button class="chip" data-filter="calculators">
+        Calculators
+       </button>
+       <button class="chip" data-filter="education-science">
+        Education
+       </button>
+       <button class="chip" data-filter="pdf-tools">
+        PDF
+       </button>
+       <button class="chip" data-filter="business-tools">
+        Business
+       </button>
+       <button class="chip" data-filter="text-tools">
+        Text
+       </button>
+      </div>
+      <label class="searchbar">
+       <span>
+        ⌕
+       </span>
+       <input autocomplete="off" id="toolSearchInput" placeholder="Search by name or task..." type="search"/>
+       <span class="kbd">
+        Ctrl K
+       </span>
+      </label>
+     </div>
+     <div class="tool-grid" id="allToolGrid">
+     </div>
+     <div class="empty" hidden="" id="emptyState">
+      No matching tools found. Try another keyword or category.
+     </div>
     </div>
-  </div>
-</section>
-
-<!-- EDUCATION & SCIENCE -->
-<section class="section soft" id="education-science">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">LEARN & SOLVE</span>
-      <h2>Education & Science Tools</h2>
-      <p>Useful calculators for students and everyday learning.</p>
+   </section>
+   <section class="section" id="recent">
+    <div class="wrap dual-grid">
+     <div class="mini-panel">
+      <h3>
+       Recently used
+      </h3>
+      <p>
+       Your recent tools are saved on this device for quick access.
+      </p>
+      <div class="mini-list" id="recentList">
+       <div class="mini-row">
+        <span class="mini-emoji">
+         ↻
+        </span>
+        <span>
+         <strong>
+          No recent tools yet
+         </strong>
+         <small>
+          Open a tool and it will appear here.
+         </small>
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="mini-panel" id="favorites">
+      <h3>
+       Your favorites
+      </h3>
+      <p>
+       Save tools you use often by selecting the heart on a tool card.
+      </p>
+      <div class="mini-list" id="favoriteList">
+       <div class="mini-row">
+        <span class="mini-emoji">
+         ♡
+        </span>
+        <span>
+         <strong>
+          No favorites yet
+         </strong>
+         <small>
+          Tap the heart on any tool card to save it.
+         </small>
+        </span>
+       </div>
+      </div>
+     </div>
     </div>
-
-    <div class="tools-grid">
-      <a href="tools/speed-distance-time.html" class="tool-card">
-        <div class="tool-icon color-blue">🚗</div>
-        <h3>Speed, Distance & Time</h3>
-        <p>Calculate speed, distance and time.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/percentage-marks-calculator.html" class="tool-card">
-        <div class="tool-icon color-green">📊</div>
-        <h3>Percentage & Marks</h3>
-        <p>Calculate exam marks and percentage.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/temperature-converter.html" class="tool-card">
-        <div class="tool-icon color-orange">🌡️</div>
-        <h3>Temperature Converter</h3>
-        <p>Convert Celsius, Fahrenheit and Kelvin.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/kmz-device-location.html" class="tool-card">
-        <div class="tool-icon color-green">🌎</div>
-        <h3>KMZ Device Location Generator</h3>
-        <p>Mark device locations on a map and export them as a KMZ file for Google Earth.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/english-fluency.html" class="tool-card">
-        <div class="tool-icon color-blue">🗣️</div>
-        <h3>English Fluency Academy</h3>
-        <p>
-          Learn spoken English, professional communication,
-          vocabulary, business English, meetings, emails and travel conversations.
-        </p>
-        <div class="open-link">Start Learning →</div>
-      </a>
-      <a href="tools/unit-converter.html" class="tool-card">
-        <div class="tool-icon color-blue">📏</div>
-        <h3>Unit Converter</h3>
-        <p>
-          Convert length, weight, temperature, area, volume, speed,
-          time and other measurement units quickly and accurately.
-        </p>
-        <div class="open-link">Use Tool →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- PDF TOOLS -->
-<section class="section" id="pdf-tools">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">DOCUMENT UTILITIES</span>
-      <h2>PDF Tools</h2>
-      <p>Manage and organize your PDF documents easily.</p>
-    </div>
-
-    <div class="tools-grid">
-      <a href="tools/image-to-pdf.html" class="tool-card">
-        <div class="tool-icon color-red">🖼️</div>
-        <h3>JPG to PDF</h3>
-        <p>Convert images into PDF documents.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/merge-pdf.html" class="tool-card">
-        <div class="tool-icon color-red">📑</div>
-        <h3>Merge PDF</h3>
-        <p>Combine multiple PDFs into one file.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/split-pdf.html" class="tool-card">
-        <div class="tool-icon color-red">✂️</div>
-        <h3>Split PDF</h3>
-        <p>Separate selected pages from a PDF.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/compress-pdf.html" class="tool-card">
-        <div class="tool-icon color-red">🗜️</div>
-        <h3>Compress PDF</h3>
-        <p>Reduce PDF file size.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- BUSINESS TOOLS -->
-<section class="section soft" id="business-tools">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">FOR YOUR BUSINESS</span>
-      <h2>Quotation & Invoice Tools</h2>
-      <p>Create professional business documents easily.</p>
-    </div>
-
-    <div class="tools-grid">
-      <a href="tools/quotation-generator.html" class="tool-card">
-        <div class="tool-icon color-blue">📄</div>
-        <h3>Quotation Generator</h3>
-        <p>Create professional quotations for clients.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/invoice-generator.html" class="tool-card">
-        <div class="tool-icon color-green">🧾</div>
-        <h3>Invoice Generator</h3>
-        <p>Create professional invoices for clients.</p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="atms-tms.html" class="tool-card">
-          <div class="tool-icon color-green">🏬</div>
-          <h3>ATMS & TMS Maintenance ERP</h3>
-          <p>Manage toll equipment, maintenance, vendors, AMC, purchases, inventory and fault records in one platform.</p>
-          <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="atms-project-management.html" class="tool-card">
-          <div class="tool-icon color-green">🚧</div>
-          <h3>ATMS Project Management</h3>
-          <p>Manage ATMS inventory, procurement, vendors, installation, daily work, and project reports.</p>
-          <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/home-construction-material-calculator.html" class="tool-card">
-        <div class="tool-icon color-green">🏗️</div>
-        <h3>Home Construction Material Calculator</h3>
-        <p>
-          Estimate the approximate quantities and costs of essential
-          home construction materials, including cement, sand, steel,
-          bricks, concrete, flooring, painting and more.
-        </p>
-        <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/house-designer.html" class="tool-card">
-          <div class="tool-icon color-green">🏠</div>
-          <h3>3D Home Designer</h3>
-          <p>
-              Design your dream home in 3D. Create rooms, arrange furniture,
-              customize walls, floors, colors, doors, windows and explore your
-              house layout with an interactive 3D home design tool.
-          </p>
-          <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="tools/expense-tracker.html" class="tool-card">
-          <div class="tool-icon color-green">💰</div>
-          <h3>Expense Tracker</h3>
-          <p>Track daily expenses, income, budgets and manage your personal finances.</p>
-          <span class="tool-link">Use Tool →</span>
-      </a>
-      <a href="/tools/daily-task-manager.html" class="tool-card">
-          <div class="tool-icon color-blue">📋</div>
-          <div class="tool-info">
-          <h3>Daily Task Manager</h3>
-          <p>Organize daily tasks, manage priorities, track pending work and monitor your productivity.</p>
-          </div>
-          <span class="tool-link">Use Tool →</span>
-      </a>
-      
-    </div>
-  </div>
-</section>
-
-      <!-- TEXT TOOLS -->
-      <section class="section soft" id="text-tools">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label">TEXT & CONTENT TOOLS</span>
-            <h2>Text Tools</h2>
-            <p>Write, edit, convert and manage text effortlessly with free online tools.</p>
-          </div>
-
-          <div class="tools-grid">
-            <a href="tools/text-to-icon.html" class="tool-card">
-              <div class="tool-icon color-blue">☘︎</div>
-              <h3>Text to Icon</h3>
-              <p>Convert text or images into icons, download them, or copy their links.</p>
-              <span class="tool-link">Use Tool →</span>
-            </a>
-            <a href="tools/text-to-voice.html" class="tool-card"
-              data-search="text to voice speech audio">
-              <div class="tool-icon color-green">🔊</div>
-              <h3>Text to Speech</h3>
-              <p>Convert text into speech.</p>
-              <span class="tool-link">Use Tool →</span>
-            </a>
-            
-          </div>
-        </div>
-      </section>
-
-<!-- WHY TOOLAXA -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">WHY CHOOSE TOOLAXA</span>
-      <h2>Simple, Fast & Reliable</h2>
-      <p>Making everyday digital tasks easier for everyone.</p>
-    </div>
-
-    <div class="benefit-grid">
+   </section>
+   <section class="section white">
+    <div class="wrap">
+     <div class="section-head">
+      <div>
+       <div class="section-kicker">
+        A better everyday workflow
+       </div>
+       <h2>
+        Why use Toolaxa?
+       </h2>
+       <p>
+        Practical utilities with a straightforward experience.
+       </p>
+      </div>
+     </div>
+     <div class="benefits">
       <div class="benefit">
-        <div class="benefit-icon">⚡</div>
-        <h3>Fast & Simple</h3>
-        <p>Complete tasks with easy-to-use tools.</p>
+       <span class="benefit-icon">
+        ⚡
+       </span>
+       <h3>
+        Quick and practical
+       </h3>
+       <p>
+        Get to useful tools without complicated navigation.
+       </p>
       </div>
       <div class="benefit">
-        <div class="benefit-icon">🛡️</div>
-        <h3>Privacy Conscious</h3>
-        <p>Browser-based processing wherever supported.</p>
+       <span class="benefit-icon">
+        📱
+       </span>
+       <h3>
+        Works across devices
+       </h3>
+       <p>
+        Browse on desktop, tablet or mobile screens.
+       </p>
       </div>
       <div class="benefit">
-        <div class="benefit-icon">📱</div>
-        <h3>All Devices</h3>
-        <p>Works on mobile, tablet and desktop.</p>
+       <span class="benefit-icon">
+        🧭
+       </span>
+       <h3>
+        Easy to discover
+       </h3>
+       <p>
+        Search by tool name or explore clear categories.
+       </p>
       </div>
       <div class="benefit">
-        <div class="benefit-icon">👑</div>
-        <h3>Always Free</h3>
-        <p>Access available tools without sign-up.</p>
+       <span class="benefit-icon">
+        🔒
+       </span>
+       <h3>
+        Privacy information
+       </h3>
+       <p>
+        Check each tool page for its file handling and processing details.
+       </p>
       </div>
+     </div>
     </div>
-  </div>
-</section>
-
-<!-- HOMEPAGE GUIDE -->
-<section class="home-guide" id="how-to-use-toolaxa">
-  <div class="container guide-content">
-    <h2>How to Find and Use Tools on Toolaxa</h2>
-    <p>Toolaxa brings together online utilities for common tasks such as calculations, document handling, image preparation, learning and business paperwork. Start by browsing a category or type a tool name into the search box above.</p>
-    <div class="guide-list">
-      <div class="guide-item">
-        <h3>1. Find a tool</h3>
-        <p>Use the category shortcuts or search by a task—for example, calculate EMI, resize a photo or convert images to PDF.</p>
+   </section>
+   <section class="section">
+    <div class="wrap guide">
+     <div>
+      <div class="section-kicker">
+       Getting started
       </div>
-      <div class="guide-item">
-        <h3>2. Open the tool</h3>
-        <p>Select a tool card to visit its dedicated page. Check the inputs and options provided on that page before processing.</p>
+      <h2>
+       From task to result, without the clutter.
+      </h2>
+      <p>
+       Toolaxa brings useful utilities into one organized place. Choose a category, search for a task, then open the tool page for instructions and available options.
+      </p>
+      <a class="text-link" href="#tools">
+       Browse the full tool directory →
+      </a>
+     </div>
+     <div class="guide-steps">
+      <div class="step">
+       <b>
+        01 · Find
+       </b>
+       <span>
+        Search for a tool or browse a category that matches your task.
+       </span>
       </div>
-      <div class="guide-item">
-        <h3>3. Enter your details</h3>
-        <p>Provide the information required by the tool. For calculators, review the entered figures; for file tools, select the files or images you want to work with.</p>
+      <div class="step">
+       <b>
+        02 · Open
+       </b>
+       <span>
+        Visit the dedicated tool page and review its available features.
+       </span>
       </div>
-      <div class="guide-item">
-        <h3>4. Review and save</h3>
-        <p>Review the result and use the page’s download, copy or export option if available. Options may differ between tools.</p>
+      <div class="step">
+       <b>
+        03 · Use
+       </b>
+       <span>
+        Enter values or select files as requested by that tool.
+       </span>
       </div>
+      <div class="step">
+       <b>
+        04 · Review
+       </b>
+       <span>
+        Check your result before copying, downloading or using it.
+       </span>
+      </div>
+     </div>
     </div>
-    <h3>Tools for everyday tasks</h3>
-    <p><strong>Calculators:</strong> estimate or calculate figures using the inputs you provide. <strong>PDF tools:</strong> handle supported PDF tasks such as merging, splitting or converting images to PDF. <strong>Image tools:</strong> prepare pictures by resizing, compressing or using available image utilities. <strong>Education & science:</strong> explore common conversions and calculation helpers. <strong>Business tools:</strong> prepare practical documents and manage selected project-related tasks.</p>
-    <p>Toolaxa is a growing collection. The available options, processing methods and file limits are shown on each tool’s own page. Always verify important financial, academic or business calculations before using them in decisions.</p>
-  </div>
-</section>
-
-<!-- HOMEPAGE FAQ -->
-<section class="section soft" id="homepage-faq">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">HELP & INFORMATION</span>
-      <h2>Frequently Asked Questions</h2>
-      <p>Quick answers about finding and using tools on Toolaxa.</p>
+   </section>
+   <section class="section white">
+    <div class="wrap">
+     <div class="section-head">
+      <div>
+       <div class="section-kicker">
+        Help centre
+       </div>
+       <h2>
+        Frequently asked questions
+       </h2>
+       <p>
+        Helpful information about using Toolaxa.
+       </p>
+      </div>
+     </div>
+     <div class="faq">
+      <details>
+       <summary>
+        What is Toolaxa?
+       </summary>
+       <p>
+        Toolaxa is a collection of online utilities for common tasks involving documents, images, calculations, education and business productivity.
+       </p>
+      </details>
+      <details>
+       <summary>
+        Are Toolaxa tools free?
+       </summary>
+       <p>
+        Available tools can be accessed without a paid subscription unless a specific tool page states otherwise. Features or usage limits may vary by tool.
+       </p>
+      </details>
+      <details>
+       <summary>
+        Do I need to create an account?
+       </summary>
+       <p>
+        Most tools can be opened without creating an account. Any tool-specific requirement will be explained on its page.
+       </p>
+      </details>
+      <details>
+       <summary>
+        Can I use Toolaxa on mobile?
+       </summary>
+       <p>
+        Yes. The website layout is designed to adapt to mobile, tablet and desktop screens. Some file-related tasks may be easier on a larger screen.
+       </p>
+      </details>
+      <details>
+       <summary>
+        Are my files processed privately?
+       </summary>
+       <p>
+        Processing methods can differ between tools. Some may work in your browser, while others may rely on a server or third-party service. Read the relevant tool page and Privacy Policy before submitting sensitive information.
+       </p>
+      </details>
+      <details>
+       <summary>
+        How do I find a specific tool?
+       </summary>
+       <p>
+        Use the search field in the tool directory. On desktop, press Ctrl + K (or Cmd + K on Mac) to open quick search.
+       </p>
+      </details>
+     </div>
     </div>
-    <div class="faq-list">
-      <details>
-        <summary>What is Toolaxa?</summary>
-        <p>Toolaxa is a website that provides a collection of online utilities for calculations, images, PDF tasks, education and business-related work.</p>
-      </details>
-      <details>
-        <summary>Are the tools free to use?</summary>
-        <p>Toolaxa offers free access to its available tools. Any specific limits or requirements are displayed on the individual tool page, where applicable.</p>
-      </details>
-      <details>
-        <summary>Do I need to create an account?</summary>
-        <p>Most tools can be accessed without signing up. If a particular feature has a requirement, its tool page will explain it.</p>
-      </details>
-      <details>
-        <summary>Can I use Toolaxa on a mobile phone?</summary>
-        <p>The website is designed to adapt to mobile, tablet and desktop screens. Some tasks, especially file or image handling, may be easier on a larger screen.</p>
-      </details>
-      <details>
-        <summary>Are my files uploaded to a server?</summary>
-        <p>File handling depends on the individual tool. Some tools process files in your browser, while others may use external services. Please review the information on the tool page and the Privacy Policy before using sensitive files.</p>
-      </details>
-      <details>
-        <summary>How do I find a specific tool?</summary>
-        <p>Use the search box in the tool collection or browse the category links near the top of the homepage.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="wrap">
     <div class="footer-main">
-      <div class="footer-brand">
-        <a href="index.html">
-          <img src="assets/images/toolaxa-logo.png"
-               alt="Toolaxa Logo" width="190" height="55">
-        </a>
-        <p>Your everyday online tools, all in one place.</p>
+     <div class="footer-brand">
+      <a href="index.html">
+       <img alt="Toolaxa logo" src="assets/images/toolaxa-logo.png"/>
+      </a>
+      <p>
+       Useful online tools for work, study and everyday life — all in one place.
+      </p>
+     </div>
+     <div class="footer-cols">
+      <div class="footer-col">
+       <strong>
+        Explore
+       </strong>
+       <a href="#tools">
+        All Tools
+       </a>
+       <a href="#categories">
+        Categories
+       </a>
+       <a href="#popular">
+        Popular Tools
+       </a>
+       <a href="about.html">
+        About Toolaxa
+       </a>
       </div>
-
-      <nav class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms & Conditions</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="disclaimer.html">Disclaimer</a>
-      </nav>
+      <div class="footer-col">
+       <strong>
+        Information
+       </strong>
+       <a href="contact.html">
+        Contact
+       </a>
+       <a href="privacy-policy.html">
+        Privacy Policy
+       </a>
+       <a href="terms-and-conditions.html">
+        Terms &amp; Conditions
+       </a>
+       <a href="disclaimer.html">
+        Disclaimer
+       </a>
+      </div>
+     </div>
     </div>
-
     <div class="copyright">
-      © 2026 Toolaxa. All Rights Reserved. Powered by Mr. Rajan
+     © 2026 Toolaxa. All Rights Reserved.
     </div>
-
+   </div>
+  </footer>
+  <div aria-label="Quick tool search" aria-modal="true" class="modal-backdrop" id="searchModal" role="dialog">
+   <div class="search-modal">
+    <div class="modal-input">
+     <span>
+      ⌕
+     </span>
+     <input autocomplete="off" id="quickSearchInput" placeholder="What are you looking for?" type="search"/>
+     <button id="closeSearch" type="button">
+      ESC
+     </button>
+    </div>
+    <div class="modal-hint">
+     Type a tool name or task · Press Enter to view matching tools · Esc to close
+    </div>
+   </div>
   </div>
-</footer>
-
-<script>
-// ================================
-// MOBILE MENU
-// ================================
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", function () {
-  const opened = navLinks.classList.toggle("open");
-
-  menuBtn.textContent = opened ? "×" : "☰";
-  menuBtn.setAttribute("aria-expanded", String(opened));
-  menuBtn.setAttribute(
-    "aria-label",
-    opened ? "Close menu" : "Open menu"
-  );
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-
-// ================================
-// SHOW MORE / SHOW LESS SETTINGS
-// ================================
-
-// Mobile and Desktop visible card limits
-const toolLimits = {
-  popular: {
-    mobile: 8,
-    desktop: 12
-  },
-
-  "image-tools": {
-    mobile: 6,
-    desktop: 8
-  },
-
-  calculators: {
-    mobile: 6,
-    desktop: 8
-  },
-
-  "education-science": {
-    mobile: 4,
-    desktop: 4
-  },
-
-  "pdf-tools": {
-    mobile: 9,
-    desktop: 11
-  },
-
-  "business-tools": {
-    mobile: 4,
-    desktop: 8
-  },
-
-  "text-tools": {
-    mobile: 2,
-    desktop: 4
-  }
-};
-
-
-// ================================
-// INITIALIZE ALL TOOL SECTIONS
-// ================================
-const toolGrids = document.querySelectorAll(".tools-grid");
-
-toolGrids.forEach(grid => {
-  const section = grid.closest("section");
-  if (!section) return;
-
-  const sectionId = section.id;
-  const limits = toolLimits[sectionId];
-
-  if (!limits) return;
-
-  const cards = Array.from(
-    grid.querySelectorAll(".tool-card")
-  );
-
-  // Empty or small sections don't need a More button
-  if (cards.length <= limits.mobile) return;
-
-  let expanded = false;
-
-  // Create More / Less button
-  const moreButton = document.createElement("button");
-
-  moreButton.type = "button";
-  moreButton.className = "more-tools-btn";
-  moreButton.textContent = "Show More Tools";
-  moreButton.setAttribute("aria-expanded", "false");
-
-  // Place button below tool grid
-  grid.insertAdjacentElement("afterend", moreButton);
-
-  function updateTools() {
-    const isMobile = window.matchMedia("(max-width: 760px)").matches;
-
-    const visibleLimit = isMobile
-      ? limits.mobile
-      : limits.desktop;
-
-    cards.forEach((card, index) => {
-      card.hidden = !expanded && index >= visibleLimit;
-    });
-
-    // Show button only when tools exceed the visible limit
-    moreButton.hidden = cards.length <= visibleLimit;
-
-    moreButton.textContent = expanded
-      ? "Show Less"
-      : "Show More Tools";
-
-    moreButton.setAttribute(
-      "aria-expanded",
-      String(expanded)
-    );
-  }
-
-  moreButton.addEventListener("click", function () {
-  expanded = !expanded;
-  updateTools();
-
-  // Show Less click hone par usi section par scroll kare
-  if (!expanded) {
-    section.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-});
-
-  // Update layout if device size changes
-  window.addEventListener("resize", updateTools);
-
-  updateTools();
-});
-
-
-// ================================
-// TOOL SEARCH (POPULAR SECTION)
-// ================================
-const searchForm = document.getElementById("toolSearch");
-const searchInput = document.getElementById("searchInput");
-
-const allCards = Array.from(
-  document.querySelectorAll("#searchResults .tool-card")
-);
-
-const noResults = document.getElementById("noResults");
-
-const popularMoreButton = document.querySelector(
-  "#searchResults + .more-tools-btn"
-);
-
-// Get initial visible limit for popular tools
-function getPopularLimit() {
-  const isMobile = window.matchMedia("(max-width: 760px)").matches;
-  return isMobile ? 8 : 12;
+  <script>
+   const TOOLS = [
+    {
+    "href": "photo-report-maker.html",
+        "name": "Photo to Report",
+        "desc": "Create Report from photo and download in pdf and docx.",
+        "icon": "📱",
+        "category": "popular",
+        "catLabel": "General Utilities",
+        "search": "photo to report create report from photo and download in pdf and docx. general utilities"
 }
-
-
-// Search filter function
-function filterTools() {
-  const query = searchInput.value.trim().toLowerCase();
-  let found = 0;
-
-  allCards.forEach(card => {
-    const text = (
-      card.innerText + " " +
-      (card.dataset.search || "")
-    ).toLowerCase();
-
-    const match = text.includes(query);
-
-    card.hidden = !match;
-
-    if (match) found++;
-  });
-
-  // No result message
-  noResults.classList.toggle("show", found === 0);
-
-  // During search, show all matching results
-  // Hide More button while searching
-  if (popularMoreButton) {
-    popularMoreButton.hidden = query !== "";
-  }
-
-  // Reset card visibility when search is cleared
-  if (query === "") {
-    const limit = getPopularLimit();
-
-    allCards.forEach((card, index) => {
-      card.hidden = index >= limit;
-    });
-  }
-
-  return found;
+,
+    {
+    "href": "tools/merge-pdf.html",
+        "name": "Merge PDF",
+        "desc": "Combine multiple PDFs into one file.",
+        "icon": "📑",
+        "category": "pdf-tools",
+        "catLabel": "PDF & Documents",
+        "search": "merge pdf combine multiple pdfs into one file. pdf & documents"
 }
+,
+    {
+    "href": "tools/image-to-pdf.html",
+        "name": "JPG to PDF",
+        "desc": "Convert images into PDF documents.",
+        "icon": "🖼️",
+        "category": "pdf-tools",
+        "catLabel": "PDF & Documents",
+        "search": "jpg to pdf convert images into pdf documents. pdf & documents"
+}
+,
+    {
+    "href": "tools/split-pdf.html",
+        "name": "Split PDF",
+        "desc": "Separate selected pages from a PDF.",
+        "icon": "✂️",
+        "category": "pdf-tools",
+        "catLabel": "PDF & Documents",
+        "search": "split pdf separate selected pages from a pdf. pdf & documents"
+}
+,
+    {
+    "href": "tools/qr-code-generator.html",
+        "name": "QR Code Generator",
+        "desc": "Create QR codes for websites, WhatsApp, UPI and contacts.",
+        "icon": "▦",
+        "category": "popular",
+        "catLabel": "General Utilities",
+        "search": "qr code generator create qr codes for websites, whatsapp, upi and contacts. general utilities"
+}
+,
+    {
+    "href": "tools/age-calculator.html",
+        "name": "Age Calculator",
+        "desc": "Calculate exact age in years, months and days.",
+        "icon": "🎂",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "age calculator calculate exact age in years, months and days. calculators"
+}
+,
+    {
+    "href": "tools/emi-calculator.html",
+        "name": "EMI Calculator",
+        "desc": "Calculate monthly loan payments.",
+        "icon": "🏦",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "emi calculator calculate monthly loan payments. calculators"
+}
+,
+    {
+    "href": "tools/sip-calculator.html",
+        "name": "SIP Calculator",
+        "desc": "Estimate SIP investment returns.",
+        "icon": "📈",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "sip calculator estimate sip investment returns. calculators"
+}
+,
+    {
+    "href": "tools/gst-calculator.html",
+        "name": "GST Calculator",
+        "desc": "Calculate GST amounts quickly.",
+        "icon": "🧮",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "gst calculator calculate gst amounts quickly. calculators"
+}
+,
+    {
+    "href": "tools/image-compressor.html",
+        "name": "Image Compressor",
+        "desc": "Compress JPG, PNG and WebP images.",
+        "icon": "📸",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "image compressor compress jpg, png and webp images. image & photo"
+}
+,
+    {
+    "href": "tools/photo-resizer.html",
+        "name": "Photo Resizer",
+        "desc": "Resize photos to custom dimensions.",
+        "icon": "📐",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "photo resizer resize photos to custom dimensions. image & photo"
+}
+,
+    {
+    "href": "tools/signature-maker.html",
+        "name": "Signature Maker",
+        "desc": "Create digital signatures online.",
+        "icon": "✍️",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "signature maker create digital signatures online. image & photo"
+}
+,
+    {
+    "href": "tools/background-remover.html",
+        "name": "Background Remover",
+        "desc": "Remove image backgrounds.",
+        "icon": "🪄",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "background remover remove image backgrounds. image & photo"
+}
+,
+    {
+    "href": "tools/passport-photo-maker.html",
+        "name": "Passport Photo Maker",
+        "desc": "Create passport-size photos.",
+        "icon": "👩🏻‍💼",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "passport photo maker create passport-size photos. image & photo"
+}
+,
+    {
+    "href": "tools/scientific-calculator.html",
+        "name": "Scientific Calculator",
+        "desc": "Calculate trigonometry and logarithms.",
+        "icon": "🧮",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "scientific calculator calculate trigonometry and logarithms. calculators"
+}
+,
+    {
+    "href": "tools/speed-distance-time.html",
+        "name": "Speed, Distance & Time",
+        "desc": "Calculate speed, distance and time.",
+        "icon": "🚗",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "speed, distance & time calculate speed, distance and time. education & science"
+}
+,
+    {
+    "href": "tools/force-calculator.html",
+        "name": "Force Calculator",
+        "desc": "Calculate force using mass and acceleration.",
+        "icon": "⚖️",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "force calculator calculate force using mass and acceleration. calculators"
+}
+,
+    {
+    "href": "tools/percentage-marks-calculator.html",
+        "name": "Percentage & Marks",
+        "desc": "Calculate exam marks and percentage.",
+        "icon": "📊",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "percentage & marks calculate exam marks and percentage. education & science"
+}
+,
+    {
+    "href": "tools/gpa-cgpa-calculator.html",
+        "name": "GPA / CGPA Calculator",
+        "desc": "Calculate GPA, CGPA and percentage.",
+        "icon": "🎓",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "gpa / cgpa calculator calculate gpa, cgpa and percentage. calculators"
+}
+,
+    {
+    "href": "tools/density-calculator.html",
+        "name": "Density Calculator",
+        "desc": "Calculate density using mass and volume.",
+        "icon": "🧪",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "density calculator calculate density using mass and volume. calculators"
+}
+,
+    {
+    "href": "tools/molar-mass-calculator.html",
+        "name": "Molar Mass Calculator",
+        "desc": "Calculate molecular and molar mass.",
+        "icon": "⚗️",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "molar mass calculator calculate molecular and molar mass. calculators"
+}
+,
+    {
+    "href": "tools/temperature-converter.html",
+        "name": "Temperature Converter",
+        "desc": "Convert Celsius, Fahrenheit and Kelvin.",
+        "icon": "🌡️",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "temperature converter convert celsius, fahrenheit and kelvin. education & science"
+}
+,
+    {
+    "href": "tools/quotation-generator.html",
+        "name": "Quotation Generator",
+        "desc": "Create professional quotations for clients.",
+        "icon": "📄",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "quotation generator create professional quotations for clients. business & productivity"
+}
+,
+    {
+    "href": "tools/invoice-generator.html",
+        "name": "Invoice Generator",
+        "desc": "Create professional invoices for clients.",
+        "icon": "🧾",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "invoice generator create professional invoices for clients. business & productivity"
+}
+,
+    {
+    "href": "tools/internet-speed-test.html",
+        "name": "Internet Speed Test",
+        "desc": "Test your internet connection for free.",
+        "icon": "📶",
+        "category": "popular",
+        "catLabel": "General Utilities",
+        "search": "internet speed test test your internet connection for free. general utilities"
+}
+,
+    {
+    "href": "tools/id-card-maker.html",
+        "name": "ID Card Maker",
+        "desc": "Create professional ID Card. Download both sides together in PNG or PDF format.",
+        "icon": "🪪",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "id card maker create professional id card. download both sides together in png or pdf format. image & photo"
+}
+,
+    {
+    "href": "tools/image-to-emoji.html",
+        "name": "Image to Emoji",
+        "desc": "Create emogi and download emogi and copy link.",
+        "icon": "😎",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "image to emoji create emogi and download emogi and copy link. image & photo"
+}
+,
+    {
+    "href": "tools/image-to-icon.html",
+        "name": "Image to Icon",
+        "desc": "Create icon and download icon and copy link.",
+        "icon": "✦",
+        "category": "image-tools",
+        "catLabel": "Image & Photo",
+        "search": "image to icon create icon and download icon and copy link. image & photo"
+}
+,
+    {
+    "href": "tools/ip-calculator.html",
+        "name": "IP Calculator",
+        "desc": "Calculate IPv4 network details.",
+        "icon": "🔢",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "ip calculator calculate ipv4 network details. calculators"
+}
+,
+    {
+    "href": "tools/bmi-calculator.html",
+        "name": "BMI Calculator",
+        "desc": "Calculate your Body Mass Index.",
+        "icon": "⚖️",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "bmi calculator calculate your body mass index. calculators"
+}
+,
+    {
+    "href": "tools/electricity-consumption-calculator.html",
+        "name": "Electricity Consumption Calculator",
+        "desc": "Calculate electricity consumption in units (kWh), estimate equipment-wise power usage, and calculate electricity bills.",
+        "icon": "⚡",
+        "category": "calculators",
+        "catLabel": "Calculators",
+        "search": "electricity consumption calculator calculate electricity consumption in units (kwh), estimate equipment-wise power usage, and calculate electricity bills. calculators"
+}
+,
+    {
+    "href": "tools/kmz-device-location.html",
+        "name": "KMZ Device Location Generator",
+        "desc": "Mark device locations on a map and export them as a KMZ file for Google Earth.",
+        "icon": "🌎",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "kmz device location generator mark device locations on a map and export them as a kmz file for google earth. education & science"
+}
+,
+    {
+    "href": "tools/english-fluency.html",
+        "name": "English Fluency Academy",
+        "desc": "Learn spoken English, professional communication,\n          vocabulary, business English, meetings, emails and travel conversations.",
+        "icon": "🗣️",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "english fluency academy learn spoken english, professional communication,\n          vocabulary, business english, meetings, emails and travel conversations. education & science"
+}
+,
+    {
+    "href": "tools/unit-converter.html",
+        "name": "Unit Converter",
+        "desc": "Convert length, weight, temperature, area, volume, speed,\n          time and other measurement units quickly and accurately.",
+        "icon": "📏",
+        "category": "education-science",
+        "catLabel": "Education & Science",
+        "search": "unit converter convert length, weight, temperature, area, volume, speed,\n          time and other measurement units quickly and accurately. education & science"
+}
+,
+    {
+    "href": "tools/compress-pdf.html",
+        "name": "Compress PDF",
+        "desc": "Reduce PDF file size.",
+        "icon": "🗜️",
+        "category": "pdf-tools",
+        "catLabel": "PDF & Documents",
+        "search": "compress pdf reduce pdf file size. pdf & documents"
+}
+,
+    {
+    "href": "atms-tms.html",
+        "name": "ATMS & TMS Maintenance ERP",
+        "desc": "Manage toll equipment, maintenance, vendors, AMC, purchases, inventory and fault records in one platform.",
+        "icon": "🏬",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "atms & tms maintenance erp manage toll equipment, maintenance, vendors, amc, purchases, inventory and fault records in one platform. business & productivity"
+}
+,
+    {
+    "href": "atms-project-management.html",
+        "name": "ATMS Project Management",
+        "desc": "Manage ATMS inventory, procurement, vendors, installation, daily work, and project reports.",
+        "icon": "🚧",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "atms project management manage atms inventory, procurement, vendors, installation, daily work, and project reports. business & productivity"
+}
+,
+    {
+    "href": "tools/home-construction-material-calculator.html",
+        "name": "Home Construction Material Calculator",
+        "desc": "Estimate the approximate quantities and costs of essential\n          home construction materials, including cement, sand, steel,\n          bricks, concrete, flooring, painting and more.",
+        "icon": "🏗️",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "home construction material calculator estimate the approximate quantities and costs of essential\n          home construction materials, including cement, sand, steel,\n          bricks, concrete, flooring, painting and more. business & productivity"
+}
+,
+    {
+    "href": "tools/house-designer.html",
+        "name": "3D Home Designer",
+        "desc": "Design your dream home in 3D. Create rooms, arrange furniture,\n              customize walls, floors, colors, doors, windows and explore your\n              house layout with an interactive 3D home design tool.",
+        "icon": "🏠",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "3d home designer design your dream home in 3d. create rooms, arrange furniture,\n              customize walls, floors, colors, doors, windows and explore your\n              house layout with an interactive 3d home design tool. business & productivity"
+}
+,
+    {
+    "href": "tools/expense-tracker.html",
+        "name": "Expense Tracker",
+        "desc": "Track daily expenses, income, budgets and manage your personal finances.",
+        "icon": "💰",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "expense tracker track daily expenses, income, budgets and manage your personal finances. business & productivity"
+}
+,
+    {
+    "href": "/tools/daily-task-manager.html",
+        "name": "Daily Task Manager",
+        "desc": "Organize daily tasks, manage priorities, track pending work and monitor your productivity.",
+        "icon": "📋",
+        "category": "business-tools",
+        "catLabel": "Business & Productivity",
+        "search": "daily task manager organize daily tasks, manage priorities, track pending work and monitor your productivity. business & productivity"
+}
+,
+    {
+    "href": "tools/text-to-icon.html",
+        "name": "Text to Icon",
+        "desc": "Convert text or images into icons, download them, or copy their links.",
+        "icon": "☘︎",
+        "category": "text-tools",
+        "catLabel": "Text & Voice",
+        "search": "text to icon convert text or images into icons, download them, or copy their links. text & voice"
+}
+,
+    {
+    "href": "tools/text-to-voice.html",
+        "name": "Text to Speech",
+        "desc": "Convert text into speech.",
+        "icon": "🔊",
+        "category": "text-tools",
+        "catLabel": "Text & Voice",
+        "search": "text to speech convert text into speech. text & voice"
+}
+];
+const DEFAULT_POPULAR =["Photo to Report", "Age Calculator", "Image Compressor", "Merge PDF", "QR Code Generator", "EMI Calculator", "JPG to PDF", "GST Calculator"];
+const STORE={
+    favorites:'toolaxa_favorites_v2',recent:'toolaxa_recent_v2',usage:'toolaxa_usage_v2'
+}
+;
+const safeRead=(key,fallback)=>{
+    try{
+        return JSON.parse(localStorage.getItem(key))??fallback
+    }
+    catch(e){
+        return fallback
+    }
+}
+;
+const safeWrite=(key,value)=>{
+    try{
+        localStorage.setItem(key,JSON.stringify(value))
+    }
+    catch(e){
+    }
+}
+;
+let favorites=safeRead(STORE.favorites,[]),recent=safeRead(STORE.recent,[]),usage=safeRead(STORE.usage,{
+}
+),activeFilter='all',query='';
+const byHref=href=>TOOLS.find(t=>t.href===href);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cardMarkup(t){
+    const isFavorite = favorites.includes(t.href);
+    const safeHref = escapeHtml(t.href);
 
+    return `
+        <article class="tool-card" data-card-open="${safeHref}" role="link" tabindex="0" aria-label="Open ${escapeHtml(t.name)}">
+            <div class="tool-card-top">
+                <span class="tool-icon">${escapeHtml(t.icon)}</span>
+                <button
+                    type="button"
+                    class="fav ${isFavorite ? 'active' : ''}"
+                    data-fav="${safeHref}"
+                    aria-label="${isFavorite ? 'Remove from' : 'Add to'} favorites"
+                    aria-pressed="${isFavorite ? 'true' : 'false'}"
+                    title="${isFavorite ? 'Remove from favorites' : 'Add to favorites'}"
+                >${isFavorite ? '♥' : '♡'}</button>
+            </div>
+            <h3>${escapeHtml(t.name)}</h3>
+            <p>${escapeHtml(t.desc)}</p>
+            <div class="tool-card-bottom">
+                <a href="${safeHref}" data-open="${safeHref}">Open tool →</a>
+                <span class="tool-tag">${escapeHtml(t.catLabel)}</span>
+            </div>
+        </article>
+    `;
+}
+function sortPopular(){const hasUsage=Object.keys(usage).length>0;return [...TOOLS].sort((a,b)=>{const ua=usage[a.href]||0,ub=usage[b.href]||0;if(hasUsage&&ua!==ub)return ub-ua;const ia=DEFAULT_POPULAR.indexOf(a.name),ib=DEFAULT_POPULAR.indexOf(b.name);return (ia<0?999:ia)-(ib<0?999:ib)}).slice(0,8)}
+function renderPopular(){document.getElementById('popularGrid').innerHTML=sortPopular().map(cardMarkup).join('')}
+function renderAll(){const filtered=TOOLS.filter(t=>(activeFilter==='all'||t.category===activeFilter)&&(!query||(t.name+' '+t.desc+' '+t.catLabel).toLowerCase().includes(query)));document.getElementById('allToolGrid').innerHTML=filtered.map(cardMarkup).join('');document.getElementById('emptyState').hidden=filtered.length>0;document.getElementById('toolCount').textContent=filtered.length+' tools';document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter));}
+function miniRow(t){return `<div class="mini-row"><span class="mini-emoji">${escapeHtml(t.icon)}</span><span><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.catLabel)}</small></span><a class="mini-open" href="${
+    escapeHtml(t.href)
+}
+">Open →</a></div>`}
+function renderPersonal(){const r=recent.map(byHref).filter(Boolean).slice(0,5),f=favorites.map(byHref).filter(Boolean).slice(0,5);document.getElementById('recentList').innerHTML=r.length?r.map(miniRow).join(''):'<div class="mini-row"><span class="mini-emoji">↻</span><span><strong>No recent tools yet</strong><small>Open a tool and it will appear here.</small></span></div>';document.getElementById('favoriteList').innerHTML=f.length?f.map(miniRow).join(''):'<div class="mini-row"><span class="mini-emoji">♡</span><span><strong>No favorites yet</strong><small>Tap the heart on any tool card to save it.</small></span></div>'}
+function toggleFavorite(href){favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];safeWrite(STORE.favorites,favorites);renderPopular();renderAll();renderPersonal()}
+function openTool(href){recent=[href,...recent.filter(x=>x!==href)].slice(0,12);usage[href]=(usage[href]||0)+1;safeWrite(STORE.recent,recent);safeWrite(STORE.usage,usage);}
+document.addEventListener('click', e => {
+    // Favorite button: toggle the heart without opening the tool card.
+    const favoriteButton = e.target.closest('[data-fav]');
+    if (favoriteButton) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(favoriteButton.dataset.fav);
+        return;
+    }
 
-// Search button
-searchForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+    // The normal Open Tool link should navigate normally, but record usage first.
+    const openLink = e.target.closest('[data-open]');
+    if (openLink) {
+        openTool(openLink.dataset.open);
+        return;
+    }
 
-  filterTools();
-
-  document.getElementById("popular").scrollIntoView({
-    behavior: "smooth"
-  });
+    // Clicking anywhere else on the card opens that tool.
+    const card = e.target.closest('[data-card-open]');
+    if (card) {
+        const href = card.dataset.cardOpen;
+        openTool(href);
+        window.location.href = href;
+    }
 });
 
+// Make tool cards accessible from the keyboard (Enter or Space).
+document.addEventListener('keydown', e => {
+    const card = e.target.closest('[data-card-open]');
+    if (!card || e.target.closest('button, a')) return;
 
-// Live search reset when input is cleared
-searchInput.addEventListener("input", function () {
-  if (searchInput.value.trim() === "") {
-    filterTools();
-  }
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const href = card.dataset.cardOpen;
+        openTool(href);
+        window.location.href = href;
+    }
 });
-
-
-// Update popular section on screen resize
-window.addEventListener("resize", function () {
-  if (searchInput.value.trim() === "") {
-    filterTools();
-  }
-});
-</script>
-
-</body>
+document.getElementById('filterChips').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;renderAll()});
+document.querySelectorAll('[data-category-link]').forEach(a=>a.addEventListener('click',()=>{activeFilter=a.dataset.categoryLink;renderAll()}));
+document.getElementById('toolSearchInput').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderAll()});
+const modal=document.getElementById('searchModal'),quick=document.getElementById('quickSearchInput');
+function showSearch(){modal.classList.add('open');setTimeout(()=>quick.focus(),30)}
+function hideSearch(){modal.classList.remove('open')}
+document.getElementById('openSearch').addEventListener('click',showSearch);document.getElementById('heroSearch').addEventListener('click',showSearch);document.getElementById('closeSearch').addEventListener('click',hideSearch);
+modal.addEventListener('click',e=>{if(e.target===modal)hideSearch()});
+quick.addEventListener('input',e=>{document.getElementById('toolSearchInput').value=e.target.value;query=e.target.value.trim().toLowerCase();activeFilter='all';renderAll()});
+quick.addEventListener('keydown',e=>{if(e.key==='Enter'){hideSearch();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();showSearch()}if(e.key==='Escape')hideSearch()});
+const toggle=document.getElementById('mobileToggle'),nav=document.getElementById('navlinks');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.textContent=open?'×':'☰';toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.textContent='☰';toggle.setAttribute('aria-expanded','false')}));
+renderPopular();renderAll();renderPersonal();
+  </script>
+ </body>
 </html>
